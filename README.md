@@ -2,77 +2,49 @@
 
 **Previsualización fotográfica y selección ordenada de clientes.**
 
-VIDRIERA es un producto en desarrollo para fotógrafos. Resuelve una sola etapa: presentar previsualizaciones, permitir que el cliente elija sus favoritas y devolver una selección identificable al profesional.
+VIDRIERA es una herramienta en desarrollo para fotógrafos. Mary podrá subir fotografías, organizarlas en galerías privadas y compartir un enlace para que otras personas revisen previews y seleccionen sus favoritas.
 
-> VIDRIERA no vende, cotiza, cobra, edita ni entrega fotografías originales. El fotógrafo conserva el control del cobro, el trabajo final y la entrega.
+> VIDRIERA no vende, cobra, edita ni entrega originales. Mary conserva el control de los originales, el cobro y la entrega final.
 
-## Estado real del proyecto
+## Estado real
 
-**Versión 2.0 — prototipo de experiencia interactivo. No es un servicio de producción ni debe utilizarse con fotografías privadas de clientes.**
+**Versión 2.0 — prototipo de experiencia interactivo. Backend diseñado, aún no desplegado.**
 
-La interfaz actual permite:
-- Crear galerías de demostración con nombre, cliente y límite de selección.
-- Buscar y filtrar galerías.
-- Abrir la experiencia de selección del cliente.
-- Marcar y desmarcar fotografías.
-- Respetar un límite de selección en la interfaz.
-- Confirmar una selección de demostración.
-- Conservar el estado local en el mismo navegador mediante localStorage.
-- Usar una interfaz adaptable a escritorio y celular, con controles accesibles y estados claros.
+La interfaz de demostración permite crear galerías locales, buscar, filtrar, elegir fotos de muestra, aplicar límites y confirmar una selección en el mismo navegador.
 
-### Qué NO hace todavía
-- No recibe ni almacena fotografías cargadas por un fotógrafo.
-- No crea enlaces privados compartibles ni gestiona contraseñas.
-- No sincroniza datos entre dispositivos o personas.
-- No transmite la selección al fotógrafo.
-- No tiene cuentas, autenticación, backend ni base de datos.
-- No procesa imágenes para generar previews ni aplica marcas de agua en servidor.
-- No bloquea capturas de pantalla ni impide que alguien fotografíe la pantalla.
+**Todavía no permite subir fotos reales ni compartir galerías reales.** No tiene autenticación, backend, base de datos ni almacenamiento remoto. No usar con fotografías privadas de clientes.
 
-Los datos locales son demostrativos y pueden perderse al borrar los datos del navegador. Las imágenes visibles son fotografías de muestra alojadas externamente.
+## Arquitectura prevista
 
-## Ver el prototipo
+Se propone Supabase para autenticación, base de datos, almacenamiento privado y funciones de servidor. GitHub Pages queda limitado al frontend.
+
+- `docs/SUPABASE-SETUP.md` — decisión técnica y guía de preparación.
+- `docs/DATABASE.sql` — modelo de datos y políticas RLS.
+- `docs/API-CONTRACT.md` — operaciones necesarias del backend.
+- `docs/STORAGE-SECURITY.md` — buckets privados y controles de imágenes.
+- `docs/ARCHITECTURE.md` — arquitectura y permisos.
+- `docs/PRODUCT-SPEC.md` — alcance y reglas del producto.
+- `docs/ROADMAP.md` — fases de desarrollo.
+- `docs/PILOT-VALIDATION.md` — entrevistas y validación con fotógrafos.
+- `docs/SECURITY-CHECKLIST.md` — controles antes de producción.
+
+## Protección de imágenes
+
+Los originales deben permanecer en almacenamiento privado. El cliente recibe únicamente previsualizaciones reducidas con marca de agua aplicada sobre los píxeles, a través de una función que valida el enlace.
+
+**Ninguna web puede garantizar que una persona no haga una captura de pantalla o fotografíe la pantalla con otro dispositivo.** El objetivo es impedir el acceso a originales y desalentar la copia casual, no prometer protección absoluta.
+
+## Publicación del prototipo
 
 Cuando GitHub Pages esté habilitado en **Settings → Pages**, usando `main` y carpeta `/(root)`, la dirección esperada será:
 
 https://eliasmartinezcultural-glitch.github.io/VIDRIERA-PARA-MARY/
 
-La publicación debe comprobarse abriendo la dirección en un navegador; no se debe asumir que está activa hasta verificarla.
+La publicación debe comprobarse abriendo la dirección en un navegador.
 
-## Flujo del producto real
+## Próximo hito
 
-1. El fotógrafo crea una galería.
-2. Carga originales en almacenamiento privado.
-3. El servidor genera previsualizaciones reducidas y marca de agua.
-4. El fotógrafo comparte un enlace privado, revocable y con vencimiento opcional.
-5. El cliente revisa y selecciona.
-6. El servidor valida el límite y registra la confirmación.
-7. El fotógrafo consulta y exporta los identificadores de las fotos elegidas.
-8. El fotógrafo continúa con pago, edición y entrega fuera de VIDRIERA.
-
-## Principios no negociables
-
-1. **Originales privados:** nunca deben quedar publicados en una carpeta pública ni accesibles mediante URL abierta.
-2. **Autorización real:** el servidor debe comprobar permisos en cada solicitud.
-3. **Límites en servidor:** JavaScript ayuda a la experiencia, pero no es una barrera de seguridad.
-4. **Confirmación auditable:** registrar selección, versión y fecha de confirmación.
-5. **Revocación:** el fotógrafo debe poder cerrar un enlace inmediatamente.
-6. **Protección honesta:** las previews reducidas y la marca de agua disuaden la copia casual; no garantizan que nadie capture lo que ve.
-7. **Cliente sin fricción:** acceso simple desde un enlace, con texto legible y uso móvil.
-
-## Documentación
-
-- `docs/PRODUCT-SPEC.md` — alcance, roles, flujo y reglas de negocio.
-- `docs/ARCHITECTURE.md` — arquitectura prevista y seguridad.
-- `docs/RESEARCH.md` — referencias y análisis de plataformas de proofing.
-- `docs/ROADMAP.md` — etapas y criterios de avance.
-- `docs/TEST-PLAN.md` — pruebas de prototipo y producción.
-- `docs/SECURITY-CHECKLIST.md` — controles de seguridad.
-- `docs/PILOT-VALIDATION.md` — guion para validar el problema con fotógrafos.
-
-## Próximo hito recomendado
-
-Validar el flujo con fotógrafos reales antes de contratar infraestructura o programar un backend. La pregunta no es si la interfaz gusta: es si les ahorra tiempo, reduce errores de selección y resuelve un problema por el que estarían dispuestos a pagar.
+Crear el proyecto Supabase, configurar almacenamiento privado y funciones de servidor, y probar el circuito completo con imágenes de prueba antes de utilizar fotos de clientes.
 
 ## Créditos
 
