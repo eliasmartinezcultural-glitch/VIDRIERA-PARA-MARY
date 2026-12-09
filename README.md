@@ -49,3 +49,13 @@ Crear el proyecto Supabase, configurar almacenamiento privado y funciones de ser
 ## Créditos
 
 Concepto y desarrollo: **Ocarina Producciones · Elías Martínez**.
+
+
+## Preparación de previsualizaciones
+
+Se incorporó un módulo inicial en `src/preview-pipeline.js` que genera una copia JPG reducida (hasta 1600 px), comprimida y con marca de agua rasterizada. Al volver a codificar la imagen desde canvas, la copia no conserva los metadatos EXIF/GPS del original.
+
+- [Documentación del motor de previews](docs/PREVIEW-PIPELINE.md)
+- [Pruebas de aceptación y seguridad](docs/ACCEPTANCE-TESTS.md)
+
+**Estado:** el módulo está implementado y versionado, pero todavía no está conectado al panel ni al almacenamiento privado. No subir fotografías reales de clientes hasta desplegar y probar autenticación, buckets privados, autorización de previews y revocación de enlaces.
