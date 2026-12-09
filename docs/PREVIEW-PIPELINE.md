@@ -66,3 +66,8 @@ Son valores iniciales para un piloto, no estándares universales. Deben validars
 Conectar este módulo al formulario de carga del panel de Mary y a una función de autorización de subida. Esa función debe emitir rutas controladas para el usuario autenticado; luego se suben original y preview por separado a los buckets privados. La galería del cliente debe pedir previews a una función de lectura que compruebe token, vencimiento y revocación.
 
 **Estado:** módulo de preparación implementado en el repositorio; todavía no conectado a Supabase ni probado con una cuenta real.
+
+
+## Integración en el panel
+
+La pestaña **Preparar fotos** de `index.html` permite procesar hasta 20 archivos por tanda, revisar las salidas y guardarlas individualmente. El navegador no transmite los originales ni las previews. Esta etapa no está conectada a galerías ni a Storage.
