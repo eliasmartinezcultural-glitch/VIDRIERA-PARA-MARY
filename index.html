@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101313"><meta name="description" content="VIDRIERA — espacio privado para previsualizar fotografías y recibir selecciones de clientes.">
+<title>VIDRIERA — Previsualización fotográfica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101313;--panel:#171c1b;--panel2:#1d2422;--line:#2a3430;--muted:#9ba8a1;--text:#f2f5f1;--mint:#c4e3d2;--mint2:#9bc9b1;--gold:#d8c49a;--danger:#d98f83;--radius:18px;--shadow:0 24px 80px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#31483b55,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 34px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:38px;height:38px;border:1px solid #b8d7c5;border-radius:12px;display:grid;place-items:center;color:var(--mint);font:800 20px Manrope;transform:rotate(-5deg)}.brandname{font:800 18px Manrope;letter-spacing:.16em}.brandname small{display:block;font:500 9px "DM Sans";letter-spacing:.22em;color:var(--muted);margin-top:3px}.topright{display:flex;align-items:center;gap:12px}.status{border:1px solid #42554a;background:#1c2b23;color:var(--mint);padding:8px 12px;border-radius:30px;font-size:11px;letter-spacing:.08em}.avatar{width:34px;height:34px;border-radius:50%;background:#d8c49a;color:#20231e;display:grid;place-items:center;font-weight:800;font-size:12px}.hero{padding:52px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:30px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--mint2);font-weight:700}.hero h1{font:700 clamp(32px,4vw,52px)/1.06 Manrope;margin:13px 0 12px;letter-spacing:-.045em}.hero p{color:var(--muted);font-size:14px;max-width:590px;line-height:1.7;margin:0}.primary{border:0;background:var(--mint);color:#17221b;padding:13px 18px;border-radius:11px;font-weight:800;font-size:12px;transition:.2s}.primary:hover{background:#e1f3e8;transform:translateY(-2px)}.secondary{border:1px solid var(--line);background:#202725;color:var(--text);padding:12px 16px;border-radius:10px;font-size:12px;font-weight:700}.secondary:hover{border-color:#779985}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px}.tab{background:none;border:0;color:var(--muted);padding:15px 17px;font-size:12px;border-bottom:2px solid transparent}.tab.active{color:var(--mint);border-color:var(--mint);font-weight:700}.tabcontent{display:none}.tabcontent.active{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.stat{background:linear-gradient(145deg,#1d2622,#171c1b);border:1px solid var(--line);border-radius:15px;padding:18px 20px}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 27px Manrope;margin-top:8px}.stat span{font-size:10px;color:var(--mint2)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}.sectionhead h2{font:700 17px Manrope;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:5px 0 0}.gallerylist{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:60px}.gcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.22s}.gcard:hover{transform:translateY(-3px);border-color:#587363}.cover{height:190px;position:relative;background:#27312d;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:.4s}.gcard:hover .cover img{transform:scale(1.04);opacity:1}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111a 0%,transparent 70%)}.coverlabel{position:absolute;z-index:1;bottom:14px;left:16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e8f1eb}.private{position:absolute;z-index:2;top:13px;right:13px;border:1px solid #ffffff45;background:#101b18b8;backdrop-filter:blur(8px);padding:6px 9px;border-radius:20px;font-size:9px;color:#e7f5eb}.gbody{padding:17px}.gtitle{font:700 15px Manrope}.gmeta{color:var(--muted);font-size:11px;margin-top:5px}.progress{height:4px;border-radius:4px;background:#303a35;margin:15px 0 9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--mint2);border-radius:4px}.gfoot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.open{color:var(--mint);border:0;background:none;font-weight:700;font-size:11px}.empty{border:1px dashed #435149;border-radius:16px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}.clienthead{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.clienttitle{font:700 27px Manrope}.clientnote{font-size:12px;color:var(--muted);margin-top:6px}.clienttools{display:flex;gap:10px;align-items:center}.counter{background:#1e2923;border:1px solid #496352;color:var(--mint);padding:10px 13px;border-radius:10px;font-size:12px;font-weight:700}.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:28px}.photo{position:relative;aspect-ratio:4/3;background:#27312d;border-radius:12px;overflow:hidden;border:1px solid #ffffff12;cursor:pointer}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}.photo:hover img{transform:scale(1.045)}.photo.selected{outline:2px solid var(--mint);outline-offset:2px}.watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transform:rotate(-24deg);font:800 14px Manrope;letter-spacing:.14em;color:#fff9;text-shadow:0 1px 4px #000;opacity:.78}.heart{position:absolute;right:10px;top:10px;width:32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:#111b;color:white;display:grid;place-items:center;font-size:17px}.photo.selected .heart{background:var(--mint);color:#17221b;border-color:var(--mint)}.photono{position:absolute;bottom:9px;left:10px;background:#101b18b8;padding:5px 7px;border-radius:6px;font-size:9px;color:#fff}.clientfooter{display:flex;justify-content:space-between;align-items:center;padding:18px 0 45px;border-top:1px solid var(--line);gap:15px}.clientfooter p{font-size:11px;color:var(--muted);line-height:1.5;max-width:570px}.notice{background:#1b2420;border:1px solid #394a40;padding:15px 17px;border-radius:12px;color:#b8c9bf;font-size:11px;line-height:1.6;margin:18px 0}.notice b{color:var(--mint)}.modalback{position:fixed;inset:0;background:#050807c9;backdrop-filter:blur(7px);z-index:10;display:none;place-items:center;padding:20px}.modalback.show{display:grid}.modal{width:min(500px,100%);background:#1a211e;border:1px solid #435248;border-radius:18px;padding:25px;box-shadow:var(--shadow)}.modal h3{font:700 20px Manrope;margin:0 0 7px}.modal p{color:var(--muted);font-size:12px;line-height:1.6}.field{display:block;margin:16px 0}.field span{display:block;font-size:10px;color:#b9c7be;margin-bottom:7px}.field input,.field select{width:100%;padding:12px 13px;background:#111714;border:1px solid #3b4941;border-radius:9px;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--mint2)}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#d6ecdf;color:#17221b;padding:12px 18px;border-radius:10px;font-size:12px;font-weight:700;transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.footer{border-top:1px solid #ffffff12;padding:22px 0 35px;color:#748078;font-size:10px;display:flex;justify-content:space-between;gap:20px}.footer b{color:#b4c5ba;letter-spacing:.1em}.hidden{display:none!important}
+@media(max-width:900px){.gallerylist{grid-template-columns:repeat(2,1fr)}.photo-grid{grid-template-columns:repeat(3,1fr)}.hero{align-items:start;flex-direction:column}.stats{gap:9px}.cover{height:160px}}
+@media(max-width:600px){.shell{padding:0 17px}.topbar{height:68px}.status{display:none}.hero{padding:36px 0 22px}.hero .primary{width:100%}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.gallerylist{grid-template-columns:1fr}.cover{height:205px}.tabs{overflow:auto}.tab{white-space:nowrap;padding:14px 12px}.clienthead{align-items:flex-start;gap:12px;flex-direction:column}.clienttools{width:100%;justify-content:space-between}.photo-grid{grid-template-columns:repeat(2,1fr);gap:8px}.clienttitle{font-size:23px}.clientfooter{align-items:stretch;flex-direction:column}.clientfooter .primary{width:100%}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">V</div><div class="brandname">VIDRIERA<small>PREVISUALIZACIÓN FOTOGRÁFICA</small></div></div>
+ <div class="topright"><span class="status">● ENTORNO DE DEMOSTRACIÓN</span><div class="avatar">VM</div></div>
+</header>
+<main>
+<section id="dashboard">
+ <div class="hero"><div><div class="eyebrow">Espacio de trabajo · Fotografía</div><h1>Tu trabajo, primero<br>se <span style="color:var(--mint)">muestra.</span></h1><p>Un espacio privado para que tus clientes recorran las fotografías, elijan sus favoritas y te envíen una selección clara. La entrega final sigue siempre en tus manos.</p></div><button class="primary" id="newGallery">＋ Crear galería de muestra</button></div>
+ <nav class="tabs"><button class="tab active" data-tab="galleries">Mis galerías</button><button class="tab" data-tab="client">Vista del cliente</button><button class="tab" data-tab="how">Cómo funciona</button></nav>
+ <section id="galleries" class="tabcontent active">
+  <div class="stats"><div class="stat"><label>Galerías de demostración</label><strong id="total">03</strong><span>Espacios de muestra</span></div><div class="stat"><label>Fotografías disponibles</label><strong>48</strong><span>Previsualizaciones</span></div><div class="stat"><label>Selecciones recibidas</label><strong id="selectedTotal">08</strong><span>Ejemplo ilustrativo</span></div></div>
+  <div class="sectionhead"><div><h2>Galerías recientes</h2><p>Organizá cada sesión en un espacio independiente.</p></div><button class="secondary" id="clientPreview">Ver como cliente ↗</button></div>
+  <div class="gallerylist" id="galleryList"></div>
+ </section>
+ <section id="client" class="tabcontent">
+  <div class="clienthead"><div><div class="eyebrow">Galería privada · Vista de cliente</div><div class="clienttitle" id="clientGalleryTitle">Sesión editorial · Colección 01</div><div class="clientnote">Revisá las imágenes y marcá las que quieras incluir en tu selección.</div></div><div class="clienttools"><span class="counter" id="counter">0 / 12 elegidas</span><button class="secondary" id="clearSelection">Limpiar selección</button></div></div>
+  <div class="notice"><b>Previsualizaciones protegidas.</b> Estas imágenes son muestras para revisar y seleccionar. No son archivos finales ni están habilitadas para descarga. La selección se envía al fotógrafo para continuar el trabajo.</div>
+  <div class="photo-grid" id="photoGrid"></div>
+  <div class="clientfooter"><p>Al confirmar, compartís tu selección con el fotógrafo. Esta plataforma no procesa pagos ni entrega fotografías finales. <span style="color:#d8c49a">Demostración: los cambios se guardan únicamente en este navegador.</span></p><button class="primary" id="submitSelection">Confirmar selección →</button></div>
+ </section>
+ <section id="how" class="tabcontent">
+  <div class="sectionhead"><div><h2>Una etapa. Una función. Sin confusiones.</h2><p>VIDRIERA acompaña el proceso previo a la entrega.</p></div></div>
+  <div class="stats"><div class="stat"><label>01 · Fotógrafo</label><strong>Publica</strong><span>Prepara una galería de muestras.</span></div><div class="stat"><label>02 · Cliente</label><strong>Selecciona</strong><span>Visualiza y marca sus favoritas.</span></div><div class="stat"><label>03 · Fotógrafo</label><strong>Recibe</strong><span>Continúa el trabajo fuera de VIDRIERA.</span></div></div>
+  <div class="notice"><b>Alcance del producto:</b> VIDRIERA no vende, cobra, edita ni entrega archivos originales. Tampoco promete impedir absolutamente las capturas de pantalla. La protección se basa en acceso controlado, previsualizaciones reducidas, marca de agua y buenas prácticas de privacidad.</div>
+  <div class="sectionhead"><div><h2>Principios de diseño</h2><p>La experiencia tiene que ser simple para cualquier cliente, desde cualquier dispositivo.</p></div></div>
+  <div class="gallerylist" style="grid-template-columns:repeat(2,1fr)">
+   <article class="stat"><label>PRIVACIDAD</label><strong>Acceso controlado</strong><span>Enlaces privados, contraseña y vencimiento en la versión de servidor.</span></article>
+   <article class="stat"><label>CLARIDAD</label><strong>Selección simple</strong><span>Favoritos, límite configurable y confirmación explícita.</span></article>
+   <article class="stat"><label>CONTROL</label><strong>El fotógrafo decide</strong><span>La plataforma no administra el pago ni la entrega final.</span></article>
+   <article class="stat"><label>HONESTIDAD</label><strong>Protección realista</strong><span>Obstaculiza la copia casual, sin prometer lo técnicamente imposible.</span></article>
+  </div>
+ </section>
+</section>
+</main>
+<footer class="footer"><span><b>VIDRIERA</b> · Un espacio para mirar, elegir y continuar.</span><span>Concepto y desarrollo · Ocarina Producciones</span></footer>
+</div>
+<div class="modalback" id="modal"><div class="modal"><h3>Nueva galería</h3><p>Creá un espacio de muestra. Esta versión es una demostración visual: todavía no publica archivos ni crea enlaces privados reales.</p><label class="field"><span>Nombre de la sesión</span><input id="galleryName" placeholder="Ej. Retratos de familia"></label><label class="field"><span>Nombre del cliente</span><input id="clientName" placeholder="Ej. María"></label><label class="field"><span>Límite de selección</span><select id="limit"><option value="10">10 fotografías</option><option value="15" selected>15 fotografías</option><option value="20">20 fotografías</option><option value="0">Sin límite</option></select></label><div class="modalactions"><button class="secondary" id="cancelModal">Cancelar</button><button class="primary" id="createGallery">Crear demostración</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const photos=[
+ ["https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=75","01"],
+ ["https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=75","02"],
+ ["https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=75","03"],
+ ["https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=75","04"],
+ ["https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=75","05"],
+ ["https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=900&q=75","06"],
+ ["https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=75","07"],
+ ["https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=900&q=75","08"],
+ ["https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=75","09"],
+ ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=75","10"],
+ ["https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=900&q=75","11"],
+ ["https://images.unsplash.com/photo-1504593811423-6dd665756598?w=900&q=75","12"]
+];
+let galleries=[
+ {name:"Retratos · Colección de otoño",client:"María G.",count:24,limit:12,chosen:8,date:"Actualizada hoy",cover:photos[0][0]},
+ {name:"Sesión familiar",client:"Familia R.",count:16,limit:10,chosen:0,date:"Ayer",cover:photos[4][0]},
+ {name:"Editorial de estudio",client:"Proyecto editorial",count:8,limit:0,chosen:0,date:"Hace 3 días",cover:photos[6][0]}
+];
+let activeGallery=0, selected=new Set();
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function renderGalleries(){
+ $("galleryList").innerHTML=galleries.map((g,i)=>'<article class="gcard"><div class="cover"><img src="'+g.cover+'" alt=""><span class="private">◈ PRIVADA · DEMO</span><span class="coverlabel">PREVISUALIZACIÓN</span></div><div class="gbody"><div class="gtitle">'+g.name+'</div><div class="gmeta">'+g.client+' · '+g.count+' fotografías</div><div class="progress"><i style="width:'+Math.min(100,g.limit?g.chosen/g.limit*100:25)+'%"></i></div><div class="gfoot"><span>'+g.chosen+' seleccionadas · '+g.date+'</span><button class="open" data-open="'+i+'">Abrir galería →</button></div></div></article>').join("");
+ $("total").textContent=String(galleries.length).padStart(2,"0");
+ document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openClient(Number(b.dataset.open))));
+}
+function renderPhotos(){
+ const g=galleries[activeGallery];$("clientGalleryTitle").textContent=g.name;
+ $("counter").textContent=selected.size+" / "+(g.limit||"∞")+" elegidas";
+ $("photoGrid").innerHTML=photos.map(([src,n])=>'<div class="photo '+(selected.has(n)?"selected":"")+'" data-photo="'+n+'"><img src="'+src+'" alt="Previsualización '+n+'" loading="lazy"><span class="watermark">VIDRIERA · MUESTRA</span><button class="heart" aria-label="Marcar favorita">'+(selected.has(n)?"♥":"♡")+'</button><span class="photono">IMG_'+n+'</span></div>').join("");
+ document.querySelectorAll("[data-photo]").forEach(el=>el.addEventListener("click",()=>togglePhoto(el.dataset.photo)));
+}
+function togglePhoto(n){
+ const g=galleries[activeGallery];
+ if(selected.has(n))selected.delete(n);
+ else if(g.limit&&selected.size>=g.limit){toast("Alcanzaste el límite de "+g.limit+" fotografías.");return}
+ else selected.add(n);
+ renderPhotos();
+}
+function openClient(i){activeGallery=i;selected=new Set();document.querySelector('[data-tab="client"]').click();renderPhotos()}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tabcontent").forEach(x=>x.classList.remove("active"));t.classList.add("active");$(t.dataset.tab).classList.add("active");if(t.dataset.tab==="client")renderPhotos()}));
+$("clientPreview").onclick=()=>openClient(0);
+$("clearSelection").onclick=()=>{selected.clear();renderPhotos();toast("Selección limpiada.")};
+$("submitSelection").onclick=()=>{if(!selected.size){toast("Primero marcá al menos una fotografía.");return}toast("Demo: "+selected.size+" fotografías seleccionadas. En producción se enviaría al fotógrafo.");};
+$("newGallery").onclick=()=>$("modal").classList.add("show");
+$("cancelModal").onclick=()=>$("modal").classList.remove("show");
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+$("createGallery").onclick=()=>{
+ const name=$("galleryName").value.trim(),client=$("clientName").value.trim();
+ if(!name||!client){toast("Completá el nombre de la sesión y del cliente.");return}
+ galleries.unshift({name,client,count:12,limit:Number($("limit").value),chosen:0,date:"Recién creada",cover:photos[galleries.length%photos.length][0]});
+ $("galleryName").value="";$("clientName").value="";$("modal").classList.remove("show");renderGalleries();toast("Galería de demostración creada.");document.querySelector('[data-tab="galleries"]').click();
+};
+renderGalleries();renderPhotos();
+</script>
+</body></html>
