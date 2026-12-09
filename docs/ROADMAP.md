@@ -1,58 +1,77 @@
 # Hoja de ruta — VIDRIERA
 
-## Fase 0 — Prototipo de experiencia (actual)
-- [x] Definir el alcance: previsualización y selección solamente.
+## Fase 0 — Prototipo de experiencia (completada como demostración)
 - [x] Panel visual de fotógrafo.
 - [x] Vista de cliente.
 - [x] Selección de favoritas y contador.
 - [x] Límite de selección en la demostración.
-- [x] Documentación de producto, arquitectura y referencias.
-- [ ] Validación visual en celular y escritorio.
-- [ ] Habilitar GitHub Pages y comprobar publicación.
+- [x] Creación local de galerías de demostración.
+- [x] Documentación inicial del producto.
 
-**Límite:** esta fase no admite fotografías reales de clientes ni enlaces compartibles persistentes.
+**Límite:** el prototipo no carga fotos a un servidor, no genera enlaces reales ni sincroniza selecciones.
 
-## Fase 1 — Validación con fotógrafos
-- [ ] Entrevistar al menos 5 fotógrafos de distintos segmentos.
-- [ ] Observar cómo preparan hoy las galerías.
-- [ ] Medir cuánto tardan los clientes en elegir.
-- [ ] Preguntar qué problemas ocurren con capturas, copias, enlaces compartidos y selecciones excedidas.
-- [ ] Probar el prototipo con 3 fotógrafos y 5 clientes.
-- [ ] Priorizar funciones según problemas observados, no supuestos.
+## Fase 1 — Validación con Mary y otros fotógrafos
+- [ ] Entrevistar al menos 5 fotógrafos.
+- [ ] Observar el flujo real de entrega y selección.
+- [ ] Probar la interfaz con Mary desde un celular.
+- [ ] Confirmar cantidad de fotos por galería, tamaños habituales y calidad necesaria para previsualizar.
+- [ ] Acordar el flujo de privacidad, consentimiento y eliminación.
+- [ ] Validar que el cliente puede elegir sin asistencia.
 
-## Fase 2 — Fundamento de backend
-- [ ] Comparar proveedores de base de datos, autenticación y almacenamiento privado.
-- [ ] Diseñar modelo de datos y reglas de autorización.
-- [ ] Implementar registro/login de fotógrafo.
-- [ ] Crear galerías privadas y tokens revocables.
-- [ ] Implementar carga segura y procesamiento de previews.
-- [ ] Aplicar marca de agua en servidor.
-- [ ] No exponer originales ni claves en frontend.
+## Fase 2 — Preparación del backend (documentada; aún no desplegada)
+- [x] Definir Supabase como candidato recomendado para un primer piloto.
+- [x] Diseñar esquema SQL con Row Level Security.
+- [x] Definir buckets privados separados para originales y previews.
+- [x] Definir contrato de API y operaciones de servidor.
+- [x] Definir proceso de marca de agua y eliminación EXIF/GPS.
+- [ ] Crear proyecto Supabase con autorización del propietario.
+- [ ] Revisar y ejecutar SQL en proyecto nuevo.
+- [ ] Crear buckets privados y aplicar políticas.
+- [ ] Desplegar y probar Edge Functions.
+- [ ] Configurar frontend con URL y clave publicable.
+- [ ] Verificar que ninguna clave de servicio llegue al navegador.
 
-## Fase 3 — Selección real
-- [ ] Acceso de cliente por enlace y PIN/contraseña.
-- [ ] Favoritos y notas opcionales.
-- [ ] Límite validado en servidor.
-- [ ] Confirmación y versión congelada de selección.
-- [ ] Panel del fotógrafo con selección recibida.
-- [ ] Exportación CSV de nombres/IDs.
-- [ ] Vencimiento, revocación y archivo de galerías.
+## Fase 3 — MVP funcional para Mary
+- [ ] Inicio de sesión privado para fotógrafa.
+- [ ] Crear, editar, cerrar y archivar galerías.
+- [ ] Subir múltiples fotografías con progreso y manejo de errores.
+- [ ] Mantener originales privados.
+- [ ] Procesar previews reducidas, marcadas y sin EXIF/GPS.
+- [ ] Generar enlace privado aleatorio.
+- [ ] Permitir vencimiento y revocación.
+- [ ] Vista de cliente sin registro, por enlace.
+- [ ] Selección con límite validado en servidor.
+- [ ] Confirmación versionada y fecha/hora.
+- [ ] Panel de Mary con lista recibida y exportación CSV.
 
-## Fase 4 — Piloto cerrado
-- [ ] Pruebas de seguridad y permisos.
-- [ ] Pruebas de carga con galerías grandes.
-- [ ] Pruebas en celulares de gama baja y conexiones lentas.
-- [ ] Política de privacidad y términos.
-- [ ] Política de retención y eliminación.
-- [ ] Piloto con fotógrafos reales, consentimiento y material de prueba.
+## Fase 4 — Piloto cerrado y seguridad
+- [ ] Pruebas con dos fotógrafos/usuarios distintos.
+- [ ] Verificar aislamiento total entre galerías.
+- [ ] Verificar que cliente no obtiene originales ni acceso al bucket.
+- [ ] Probar enlace vencido y revocado.
+- [ ] Probar carga grande, conexión lenta y reintentos.
+- [ ] Probar en celulares Android de gama media y baja.
+- [ ] Definir privacidad, consentimiento, retención y borrado.
+- [ ] Hacer piloto con material de prueba antes de fotos de clientes.
 
-## Métricas útiles
-- Tiempo desde el envío del enlace hasta la confirmación.
-- Porcentaje de clientes que completan la selección sin ayuda.
+## Fase 5 — Evaluación comercial
+- [ ] Medir tiempo que ahorra por sesión.
+- [ ] Medir porcentaje de clientes que completan selección sin ayuda.
+- [ ] Registrar errores y re-trabajo evitado.
+- [ ] Calcular costo de almacenamiento y transferencia.
+- [ ] Entrevistar usuarios sobre continuidad y disposición a pagar.
+- [ ] Definir precios solo con costos y validación reales.
+
+## Métricas
+- Tiempo desde envío del enlace hasta confirmación.
+- Porcentaje de selecciones completadas sin ayuda.
 - Cantidad de selecciones corregidas o reabiertas.
-- Errores de acceso y carga.
-- Tiempo del fotógrafo desde confirmación hasta identificación de originales.
-- Costo de almacenamiento y transferencia por galería.
+- Tiempo para identificar originales seleccionados.
+- Errores de carga y acceso.
+- Almacenamiento y transferencia por galería.
+- Costo mensual real del servicio.
 
-## Regla de avance
-No construir facturación, tienda, impresión, CRM ni entrega final hasta que el flujo básico de previsualización y selección funcione bien y haya sido validado con fotógrafos reales.
+## Regla de alcance
+VIDRIERA resuelve: **subir → mostrar → elegir → confirmar → recibir selección**.
+
+No sumar pagos, tienda, impresión, CRM, contratos, edición ni entrega de originales hasta que el flujo principal esté probado y sea útil.
