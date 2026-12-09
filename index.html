@@ -104,6 +104,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 import { createWatermarkedPreview } from "./src/preview-pipeline.js";
+import { createGalleryRecord, toggleSelection, confirmGallerySelection, galleryProgress } from "./src/gallery-domain.js";
 "use strict";
 const STORE="vidriera-demo-v2";
 const photos=[
@@ -150,7 +151,7 @@ function renderDashboard(){
  const host=$("galleryList");
  if(!list.length){host.innerHTML='<div class="empty">No encontramos galerías con ese criterio.<br>Probá otra búsqueda o creá una nueva sesión.</div>';return;}
  host.innerHTML=list.map(g=>{
- const idx=galleries.indexOf(g),pct=g.limit?Math.min(100,g.selected.length/g.limit*100):Math.min(100,g.selected.length/12*100);
+ const idx=galleries.indexOf(g),pct=galleryProgress(g);
  return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state">'+(g.confirmed?"✓ CONFIRMADA":"● ABIERTA")+'</span><span class="covertag">GALERÍA DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' imágenes de muestra</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" · máximo "+g.limit:" · sin límite")+'</span><button class="linkbtn" data-open="'+safeText(g.id)+'">Abrir →</button></div></div></article>';
  }).join("");
  host.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{activeId=b.dataset.open;switchTab("client");}));
@@ -170,16 +171,15 @@ function renderClient(){
 }
 function togglePhoto(id){
  const g=activeGallery();if(!g)return;
- const pos=g.selected.indexOf(id);
- if(pos>=0)g.selected.splice(pos,1);
- else if(g.limit&&g.selected.length>=g.limit){toast("Llegaste al máximo de "+g.limit+" fotografías.");return;}
- else g.selected.push(id);
- g.confirmed=false;g.updated="Modificada en esta demostración";saveData();renderClient();renderDashboard();
+ const result=toggleSelection(g,id);
+ if(!result.ok){toast(result.reason);return;}
+ galleries=galleries.map(item=>item.id===g.id?result.gallery:item);
+ saveData();renderClient();renderDashboard();
 }
 $("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;g.selected=[];g.confirmed=false;saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
 $("submitSelection").addEventListener("click",()=>{
  const g=activeGallery();if(!g)return;if(!g.selected.length){toast("Elegí al menos una fotografía antes de confirmar.");return;}
- g.confirmed=true;g.updated="Confirmada en esta demostración";saveData();renderClient();renderDashboard();toast("Selección confirmada en este dispositivo.");
+ try{const confirmed=confirmGallerySelection(g);galleries=galleries.map(item=>item.id===g.id?confirmed:item);saveData();renderClient();renderDashboard();toast("Selección confirmada en este dispositivo.");}catch(error){toast(error.message);}
 });
 $("search").addEventListener("input",renderDashboard);$("filter").addEventListener("change",renderDashboard);
 function openModal(){$("modal").classList.add("show");$("galleryName").focus();}
@@ -188,9 +188,9 @@ $("newGallery").addEventListener("click",openModal);$("cancelModal").addEventLis
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("show"))closeModal();});
 $("createGallery").addEventListener("click",()=>{
- const name=$("galleryName").value.trim(),client=$("clientName").value.trim(),limit=Number($("limit").value);
- if(!name||!client){toast("Completá el nombre de la sesión y del cliente.");return;}
- const g={id:"g-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),name,client,limit,selected:[],confirmed:false,updated:"Creada en esta demostración"};
+ let g;
+ try{g=createGalleryRecord({name:$("galleryName").value,client:$("clientName").value,limit:Number($("limit").value)});}
+ catch(error){toast(error.message);return;}
  galleries.unshift(g);activeId=g.id;saveData();$("galleryName").value="";$("clientName").value="";closeModal();renderDashboard();switchTab("client");toast("Galería de demostración creada.");
 });
 renderDashboard();renderClient();
