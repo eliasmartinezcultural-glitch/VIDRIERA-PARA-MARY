@@ -48,7 +48,7 @@ export function toggleSelection(gallery, photoId) {
   }
   return {
     ok: true,
-    gallery: { ...gallery, selected, confirmed: false, updatedAt: new Date().toISOString(), updated: "Modificada en esta demostración" }
+    gallery: { ...gallery, selected, confirmed: false, status: "draft", updatedAt: new Date().toISOString(), updated: "Modificada en esta demostración" }
   };
 }
 
