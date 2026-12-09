@@ -17,6 +17,8 @@ Este documento define el comportamiento esperado del backend. No significa que l
 
 ### Photographer (JWT requerido)
 
+**Regla de procesamiento:** la preview creada en el navegador es una ayuda de previsualización, no una fuente confiable. El backend debe validar el archivo original, generar o verificar la copia marcada bajo control del servidor y nunca confiar en rutas, MIME declarados o previews enviadas por el cliente sin validación.
+
 | Método | Ruta | Función |
 |---|---|---|
 | POST | `/gallery-create` | Crear galería con título, cliente, límite y vencimiento. |
