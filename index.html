@@ -15,6 +15,19 @@
 @media(max-width:950px){.gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{height:155px}}
 @media(max-width:620px){.wrap{padding:0 16px}.top{height:66px}.demo{display:none}.hero{padding:32px 0 18px;align-items:stretch;flex-direction:column}.hero .btn{width:100%}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat:last-child{grid-column:1/-1}.gallerygrid{grid-template-columns:1fr}.cover{height:190px}.sectionhead{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{width:100%;min-width:0;flex:1}.clienttop{align-items:flex-start;flex-direction:column}.clientactions{width:100%;justify-content:space-between}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clientname{font-size:22px}.clientfooter{align-items:stretch;flex-direction:column}.clientfooter .btn{width:100%}.howgrid{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Local preview preparation workspace */
+.uploadpanel{border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:20px;margin:22px 0 42px}
+.uploadzone{display:block;border:1px dashed #6e8976;border-radius:13px;padding:25px 18px;text-align:center;background:#202b25;cursor:pointer}
+.uploadzone strong{display:block;font:700 15px Manrope}.uploadzone span{display:block;color:var(--muted);font-size:10px;margin-top:6px}.uploadzone input{display:block;margin:14px auto 0;max-width:100%;font-size:11px}
+.uploadtools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}.uploadstatus{font-size:11px;color:var(--mint2);min-height:20px;margin-top:12px}
+.previewresults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.previewresult{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#121a15;min-width:0}
+.previewresult img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0c120e}
+.previewresult div{padding:10px}.previewresult b{display:block;font-size:10px;overflow-wrap:anywhere}.previewresult small{display:block;color:var(--muted);font-size:9px;margin:5px 0 9px}
+.uploadwarning{border:1px solid #62563c;background:#28251d;border-radius:10px;padding:12px 14px;color:#d8cba8;font-size:10px;line-height:1.7;margin-top:14px}
+@media(max-width:700px){.previewresults{grid-template-columns:repeat(2,minmax(0,1fr))}.uploadpanel{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -26,7 +39,7 @@
 <main>
 <section id="dashboard">
  <div class="hero"><div><div class="eyebrow">Estudio fotográfico · Espacio de trabajo</div><h1>Tu trabajo merece<br>una buena <em>vidriera.</em></h1><p>Presentá tus fotografías, facilitá la elección de tus clientes y recibí una selección ordenada. Vos conservás el control de los originales, el cobro y la entrega final.</p></div><button class="btn primary" id="newGallery">＋ Crear galería</button></div>
- <nav class="tabs" aria-label="Secciones principales"><button class="tab active" data-tab="galleries" aria-selected="true">Mis galerías</button><button class="tab" data-tab="client" aria-selected="false">Vista del cliente</button><button class="tab" data-tab="how" aria-selected="false">Cómo funciona</button></nav>
+ <nav class="tabs" aria-label="Secciones principales"><button class="tab active" data-tab="galleries" aria-selected="true">Mis galerías</button><button class="tab" data-tab="prepare" aria-selected="false">Preparar fotos</button><button class="tab" data-tab="client" aria-selected="false">Vista del cliente</button><button class="tab" data-tab="how" aria-selected="false">Cómo funciona</button></nav>
  <section id="galleries" class="view active">
   <div class="stats">
    <div class="stat"><label>Galerías en este dispositivo</label><strong id="total">03</strong><span>Datos de demostración</span></div>
@@ -35,6 +48,24 @@
   </div>
   <div class="sectionhead"><div><h2>Tus espacios de selección</h2><p>Una galería independiente para cada sesión.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar sesión o cliente…" aria-label="Buscar galerías"><select class="filter" id="filter" aria-label="Filtrar galerías"><option value="all">Todas</option><option value="open">Abiertas</option><option value="confirmed">Confirmadas</option></select></div></div>
   <div class="gallerygrid" id="galleryList" aria-live="polite"></div>
+ </section>
+
+ <section id="prepare" class="view">
+  <div class="sectionhead"><div><h2>Preparar fotografías</h2><p>Generá copias de visualización marcadas antes de integrarlas a una galería.</p></div></div>
+  <div class="uploadpanel">
+   <label class="uploadzone">
+    <strong>Seleccionar fotografías originales</strong>
+    <span>JPG, PNG o WebP · hasta 25 MB por archivo · máximo 20 por tanda</span>
+    <input id="previewFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+   </label>
+   <div class="uploadtools">
+    <button class="btn primary" id="processPreviews" disabled>Preparar previsualizaciones</button>
+    <button class="btn ghost" id="clearPreviews" disabled>Limpiar resultados</button>
+   </div>
+   <div class="uploadstatus" id="previewStatus" role="status" aria-live="polite">Los archivos permanecen en este dispositivo. No se suben a internet.</div>
+   <div class="previewresults" id="previewResults"></div>
+   <div class="uploadwarning"><b>Importante:</b> esta función solo prepara previews en el navegador. No guarda originales en la nube, no crea enlaces privados ni las envía a Mary. No cargues fotografías sensibles de clientes en una computadora compartida. La seguridad definitiva requiere backend, almacenamiento privado y pruebas de autorización.</div>
+  </div>
  </section>
  <section id="client" class="view">
   <div class="clienttop"><div><div class="eyebrow">Experiencia del cliente · Modo de muestra</div><div class="clientname" id="clientGalleryTitle">Retratos · Colección de otoño</div><div class="clientdesc" id="clientMeta">Una selección preparada para vos.</div></div><div class="clientactions"><span class="counter" id="counter" aria-live="polite">0 / 12 elegidas</span><button class="btn ghost" id="clearSelection">Limpiar</button></div></div>
@@ -71,7 +102,8 @@
  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
+<script type="module">
+import { createWatermarkedPreview } from "./src/preview-pipeline.js";
 "use strict";
 const STORE="vidriera-demo-v2";
 const photos=[
@@ -162,6 +194,43 @@ $("createGallery").addEventListener("click",()=>{
  galleries.unshift(g);activeId=g.id;saveData();$("galleryName").value="";$("clientName").value="";closeModal();renderDashboard();switchTab("client");toast("Galería de demostración creada.");
 });
 renderDashboard();renderClient();
+
+const previewObjectUrls=[];
+$("previewFiles").addEventListener("change",()=>{
+ const files=Array.from($("previewFiles").files||[]);
+ $("processPreviews").disabled=!files.length;
+ $("previewStatus").textContent=files.length?files.length+" archivo(s) seleccionados. Máximo 20 por tanda.":"Esperando fotografías.";
+ if(files.length>20){$("previewStatus").textContent="Seleccionaste "+files.length+" archivos. El máximo es 20 por tanda."; $("processPreviews").disabled=true;}
+});
+$("clearPreviews").addEventListener("click",()=>{
+ previewObjectUrls.forEach(url=>URL.revokeObjectURL(url));previewObjectUrls.length=0;
+ $("previewResults").innerHTML="";$("previewFiles").value="";$("clearPreviews").disabled=true;$("processPreviews").disabled=true;
+ $("previewStatus").textContent="Resultados eliminados de esta sesión del navegador.";
+});
+$("processPreviews").addEventListener("click",async()=>{
+ const files=Array.from($("previewFiles").files||[]);
+ if(!files.length||files.length>20)return;
+ $("processPreviews").disabled=true;$("clearPreviews").disabled=true;
+ $("previewResults").innerHTML="";previewObjectUrls.forEach(url=>URL.revokeObjectURL(url));previewObjectUrls.length=0;
+ let completed=0,failed=0;
+ for(let i=0;i<files.length;i++){
+  const file=files[i];$("previewStatus").textContent="Procesando "+(i+1)+" de "+files.length+": "+file.name;
+  try{
+   const result=await createWatermarkedPreview(file,{watermark:"VIDRIERA · PREVISUALIZACIÓN"});
+   const url=URL.createObjectURL(result.blob);previewObjectUrls.push(url);
+   const card=document.createElement("article");card.className="previewresult";
+   const img=document.createElement("img");img.src=url;img.alt="Preview marcada de "+file.name;
+   const body=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small"),link=document.createElement("a");
+   name.textContent=file.name;meta.textContent=result.width+" × "+result.height+" px · "+(result.blob.size/1024).toFixed(0)+" KB";
+   link.className="btn";link.href=url;link.download=result.fileName;link.textContent="Guardar preview";
+   body.append(name,meta,link);card.append(img,body);$("previewResults").append(card);completed++;
+  }catch(error){failed++;const card=document.createElement("article");card.className="previewresult";const body=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small");name.textContent=file.name;meta.textContent=error?.message||"No se pudo procesar.";body.append(name,meta);card.append(body);$("previewResults").append(card);}
+ }
+ $("previewStatus").textContent="Proceso terminado: "+completed+" preparada(s) · "+failed+" con error. Los originales no se modificaron ni se enviaron.";
+ $("clearPreviews").disabled=false;$("processPreviews").disabled=false;
+});
+window.addEventListener("pagehide",()=>previewObjectUrls.forEach(url=>URL.revokeObjectURL(url)));
+
 </script>
 </body>
 </html>
