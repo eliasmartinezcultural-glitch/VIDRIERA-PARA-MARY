@@ -6,8 +6,9 @@ Esta lista es una condición de salida a piloto, no una certificación.
 - [ ] Repositorio público contiene solo código, documentación y recursos de demostración.
 - [ ] Ninguna foto real de clientes se sube al repositorio.
 - [ ] Originales almacenados en bucket privado.
-- [ ] Previews transformadas del lado servidor.
-- [ ] Marca de agua rasterizada del lado servidor.
+- [x] Módulo de preparación de previews en navegador de fotógrafo (aún no integrado).
+- [ ] Definir y probar validación del lado servidor para toda carga.
+- [x] Marca de agua rasterizada en el módulo de preview (aún no integrado).
 - [ ] Metadatos EXIF/GPS eliminados de previews.
 - [ ] URLs firmadas con expiración breve.
 - [ ] No hay enlaces públicos permanentes a originales.
