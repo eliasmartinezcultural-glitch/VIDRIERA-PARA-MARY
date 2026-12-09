@@ -176,7 +176,7 @@ function togglePhoto(id){
  galleries=galleries.map(item=>item.id===g.id?result.gallery:item);
  saveData();renderClient();renderDashboard();
 }
-$("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;g.selected=[];g.confirmed=false;saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
+$("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;if(!g.selected.length){toast("La selección ya está vacía.");return;}const updated={...g,selected:[],confirmed:false,status:"draft",confirmedAt:null,updatedAt:new Date().toISOString(),updated:"Selección limpiada en esta demostración"};galleries=galleries.map(item=>item.id===g.id?updated:item);saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
 $("submitSelection").addEventListener("click",()=>{
  const g=activeGallery();if(!g)return;if(!g.selected.length){toast("Elegí al menos una fotografía antes de confirmar.");return;}
  try{const confirmed=confirmGallerySelection(g);galleries=galleries.map(item=>item.id===g.id?confirmed:item);saveData();renderClient();renderDashboard();toast("Selección confirmada en este dispositivo.");}catch(error){toast(error.message);}
