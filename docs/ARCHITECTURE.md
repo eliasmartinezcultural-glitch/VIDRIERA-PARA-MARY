@@ -2,80 +2,88 @@
 
 ## Principio clave
 
-GitHub Pages es adecuado para publicar el frontend estático y el prototipo. **No debe alojar originales, contraseñas, tokens secretos ni lógica de autorización.** La aplicación de producción requiere servicios del lado servidor.
+GitHub Pages publica únicamente el frontend estático y el prototipo. No aloja originales, contraseñas, tokens secretos ni lógica de autorización. La versión real requiere backend.
+
+## Decisión inicial recomendada
+
+Para un piloto simple se propone Supabase:
+- Auth para la cuenta privada de Mary.
+- PostgreSQL para galerías, fotos, accesos y selecciones.
+- Storage privado para originales y previews.
+- Edge Functions para autorización, procesamiento y acceso del cliente.
+
+Es una elección provisional por simplicidad operativa, no un compromiso irreversible. Revisar costos y límites antes de cargar material real. Ver `docs/SUPABASE-SETUP.md`.
 
 ## Arquitectura lógica
 
 ```text
-Fotógrafo ──> Frontend web ──> API autenticada ──> Base de datos
-                    │                │
-Cliente ────────────┘                ├──> Storage privado: originales
-                                     ├──> Procesador de imágenes
-                                     ├──> Storage privado: previews
-                                     └──> Registro de accesos y selecciones
+Mary (fotógrafa)
+   │ sesión autenticada
+   ▼
+Frontend estático ───────> Supabase Auth
+   │                         │
+   ├──> API / Edge Functions ├──> PostgreSQL + RLS
+   │                         ├──> Storage privado: originals
+   │                         └──> Storage privado: previews
+   │
+Cliente ── enlace/token ──> Edge Functions
+                              │ valida token, estado y vencimiento
+                              ├──> devuelve previews marcadas
+                              └──> guarda selección y confirmación
 ```
 
-## Componentes
+## Roles y permisos
 
-### Frontend
-- HTML/CSS/JavaScript o framework liviano.
-- Hospedaje estático (GitHub Pages para prototipo).
-- Dos experiencias: panel del fotógrafo y galería del cliente.
-- No contiene secretos ni claves privadas.
-- No confía en controles de interfaz como mecanismo de seguridad.
+### Fotógrafa
+- Autenticación obligatoria.
+- Puede administrar exclusivamente sus galerías.
+- Puede cargar y consultar originales propios.
+- Puede generar, vencer y revocar enlaces.
+- Consulta las selecciones recibidas.
 
-### API / backend
-Responsabilidades:
-- Autenticar fotógrafos.
-- Autorizar cada operación según propietario y galería.
-- Crear tokens de invitación aleatorios y revocables.
-- Validar contraseña, vencimiento y estado de galería.
-- Procesar favoritos y confirmaciones.
-- Aplicar límites de selección en servidor.
-- Emitir URLs temporales para previews, nunca para originales.
-- Registrar eventos mínimos de acceso y cambios.
+### Cliente
+- Accede a una única galería por token aleatorio.
+- Ve solo previsualizaciones procesadas.
+- No consulta tablas ni buckets directamente.
+- No recibe ruta, URL ni permiso sobre originales.
+- Selecciona y confirma a través de funciones de servidor.
 
-### Base de datos (modelo conceptual)
+## Datos
 
-- `photographers`: id, email, display_name, created_at.
-- `galleries`: id, photographer_id, title, client_label, status, selection_limit, expires_at, created_at.
-- `gallery_access`: id, gallery_id, token_hash, password_hash, revoked_at, expires_at.
-- `photos`: id, gallery_id, original_object_key, preview_object_key, display_order, created_at.
-- `selections`: id, gallery_id, access_id, status, confirmed_at, version.
-- `selection_items`: selection_id, photo_id, note, selected_at.
-- `access_events`: id, gallery_id, event_type, created_at, coarse metadata with retention limits.
+El esquema está en `docs/DATABASE.sql`. Incluye perfiles, galerías, accesos, fotografías, selecciones, ítems y eventos mínimos. RLS limita las operaciones del fotógrafo a sus propios registros. Las operaciones del cliente son administradas por funciones de servidor.
 
-No guardar contraseñas en texto plano. No guardar datos de pago: no forman parte del producto.
+## Storage
 
-## Seguridad de imágenes
+- Bucket `originals`: privado, solo fotógrafo propietario y backend.
+- Bucket `previews`: privado, solo backend.
+- Rutas con UUID, sin datos personales.
+- El servidor verifica formato, tamaño y firma real del archivo.
+- La preview se reduce, comprime, orienta, limpia de EXIF/GPS y marca en píxeles.
+- El cliente recibe la preview mediante una función que valida el enlace en cada solicitud.
 
-1. Los archivos originales se almacenan en un bucket privado.
-2. El cliente nunca recibe el objeto original ni una URL pública al original.
-3. El servidor crea una copia de previsualización con dimensiones y compresión limitadas.
-4. La marca de agua se rasteriza en el servidor sobre la preview.
-5. Las previews se sirven mediante autorización o URL firmada de vida corta.
-6. No se confía en CSS, bloqueo de clic derecho ni JavaScript para proteger archivos.
-7. El acceso se puede revocar y las galerías vencen.
-8. Se limita el tamaño, formato y frecuencia de cargas.
-9. Se eliminan metadatos EXIF sensibles de las previews, especialmente GPS.
-10. Se define retención y borrado de originales con el fotógrafo.
+Ver `docs/STORAGE-SECURITY.md`.
 
-## Amenazas y límites
+## Seguridad de enlaces
 
-- Una persona autorizada puede fotografiar la pantalla con otro dispositivo.
-- Puede capturar pantalla mediante herramientas del sistema o extensiones.
-- Una preview puede copiarse desde memoria, caché o herramientas del navegador si se entrega al dispositivo.
-- Marca de agua dinámica puede desalentar filtraciones e identificar la fuente, pero no garantiza atribución jurídica.
-- Las URLs firmadas y los tokens reducen exposición, no eliminan todos los riesgos.
+- Token aleatorio de alta entropía.
+- Guardar solo hash del token.
+- Vencimiento y revocación comprobados en servidor.
+- Limitación de intentos.
+- No revelar si una galería existe cuando el token es inválido.
+- Validar límite y pertenencia de fotos en servidor.
+- Confirmación versionada.
 
-## Recomendación de implementación
+Ver `docs/API-CONTRACT.md`.
 
-No elegir un proveedor de backend por moda. Antes de decidir se deben comparar costo total, facilidad de operación, región de datos, políticas de privacidad, límites de almacenamiento, transformación de imágenes, backups y posibilidad de exportar datos.
+## Límites técnicos honestos
 
-## GitHub
+El original puede permanecer privado y nunca entregarse al cliente. Sin embargo, para mostrar una imagen, el dispositivo recibe sus píxeles. Una persona puede hacer captura de pantalla, usar herramientas técnicas o fotografiar el monitor con otro teléfono. La marca de agua y la baja resolución reducen el valor de una copia, pero no impiden toda captura.
+
+No usar bloqueo de clic derecho o de teclas como mecanismo de seguridad.
+
+## Reglas del repositorio
 
 - Rama principal: `main`.
-- Prototipo estático en raíz.
-- Documentación en `docs/`.
-- Nunca subir fotografías reales de clientes, secretos, archivos .env ni credenciales.
-- Para cambios grandes, revisar el diff y probar en una rama antes de integrarlos a main.
+- No subir fotos reales, secretos, tokens ni archivos .env.
+- GitHub Pages solo frontend.
+- Revisar pruebas de aislamiento antes de cualquier piloto con clientes.
