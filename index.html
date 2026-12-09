@@ -1,112 +1,167 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101313"><meta name="description" content="VIDRIERA — espacio privado para previsualizar fotografías y recibir selecciones de clientes.">
-<title>VIDRIERA — Previsualización fotográfica</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111714">
+<meta name="description" content="VIDRIERA: previsualización fotográfica y selección ordenada de clientes.">
+<title>VIDRIERA — Estudio fotográfico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101313;--panel:#171c1b;--panel2:#1d2422;--line:#2a3430;--muted:#9ba8a1;--text:#f2f5f1;--mint:#c4e3d2;--mint2:#9bc9b1;--gold:#d8c49a;--danger:#d98f83;--radius:18px;--shadow:0 24px 80px #0008}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#31483b55,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 34px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:38px;height:38px;border:1px solid #b8d7c5;border-radius:12px;display:grid;place-items:center;color:var(--mint);font:800 20px Manrope;transform:rotate(-5deg)}.brandname{font:800 18px Manrope;letter-spacing:.16em}.brandname small{display:block;font:500 9px "DM Sans";letter-spacing:.22em;color:var(--muted);margin-top:3px}.topright{display:flex;align-items:center;gap:12px}.status{border:1px solid #42554a;background:#1c2b23;color:var(--mint);padding:8px 12px;border-radius:30px;font-size:11px;letter-spacing:.08em}.avatar{width:34px;height:34px;border-radius:50%;background:#d8c49a;color:#20231e;display:grid;place-items:center;font-weight:800;font-size:12px}.hero{padding:52px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:30px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--mint2);font-weight:700}.hero h1{font:700 clamp(32px,4vw,52px)/1.06 Manrope;margin:13px 0 12px;letter-spacing:-.045em}.hero p{color:var(--muted);font-size:14px;max-width:590px;line-height:1.7;margin:0}.primary{border:0;background:var(--mint);color:#17221b;padding:13px 18px;border-radius:11px;font-weight:800;font-size:12px;transition:.2s}.primary:hover{background:#e1f3e8;transform:translateY(-2px)}.secondary{border:1px solid var(--line);background:#202725;color:var(--text);padding:12px 16px;border-radius:10px;font-size:12px;font-weight:700}.secondary:hover{border-color:#779985}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px}.tab{background:none;border:0;color:var(--muted);padding:15px 17px;font-size:12px;border-bottom:2px solid transparent}.tab.active{color:var(--mint);border-color:var(--mint);font-weight:700}.tabcontent{display:none}.tabcontent.active{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.stat{background:linear-gradient(145deg,#1d2622,#171c1b);border:1px solid var(--line);border-radius:15px;padding:18px 20px}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 27px Manrope;margin-top:8px}.stat span{font-size:10px;color:var(--mint2)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}.sectionhead h2{font:700 17px Manrope;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:5px 0 0}.gallerylist{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:60px}.gcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.22s}.gcard:hover{transform:translateY(-3px);border-color:#587363}.cover{height:190px;position:relative;background:#27312d;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:.4s}.gcard:hover .cover img{transform:scale(1.04);opacity:1}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111a 0%,transparent 70%)}.coverlabel{position:absolute;z-index:1;bottom:14px;left:16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e8f1eb}.private{position:absolute;z-index:2;top:13px;right:13px;border:1px solid #ffffff45;background:#101b18b8;backdrop-filter:blur(8px);padding:6px 9px;border-radius:20px;font-size:9px;color:#e7f5eb}.gbody{padding:17px}.gtitle{font:700 15px Manrope}.gmeta{color:var(--muted);font-size:11px;margin-top:5px}.progress{height:4px;border-radius:4px;background:#303a35;margin:15px 0 9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--mint2);border-radius:4px}.gfoot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.open{color:var(--mint);border:0;background:none;font-weight:700;font-size:11px}.empty{border:1px dashed #435149;border-radius:16px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}.clienthead{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.clienttitle{font:700 27px Manrope}.clientnote{font-size:12px;color:var(--muted);margin-top:6px}.clienttools{display:flex;gap:10px;align-items:center}.counter{background:#1e2923;border:1px solid #496352;color:var(--mint);padding:10px 13px;border-radius:10px;font-size:12px;font-weight:700}.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:28px}.photo{position:relative;aspect-ratio:4/3;background:#27312d;border-radius:12px;overflow:hidden;border:1px solid #ffffff12;cursor:pointer}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}.photo:hover img{transform:scale(1.045)}.photo.selected{outline:2px solid var(--mint);outline-offset:2px}.watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transform:rotate(-24deg);font:800 14px Manrope;letter-spacing:.14em;color:#fff9;text-shadow:0 1px 4px #000;opacity:.78}.heart{position:absolute;right:10px;top:10px;width:32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:#111b;color:white;display:grid;place-items:center;font-size:17px}.photo.selected .heart{background:var(--mint);color:#17221b;border-color:var(--mint)}.photono{position:absolute;bottom:9px;left:10px;background:#101b18b8;padding:5px 7px;border-radius:6px;font-size:9px;color:#fff}.clientfooter{display:flex;justify-content:space-between;align-items:center;padding:18px 0 45px;border-top:1px solid var(--line);gap:15px}.clientfooter p{font-size:11px;color:var(--muted);line-height:1.5;max-width:570px}.notice{background:#1b2420;border:1px solid #394a40;padding:15px 17px;border-radius:12px;color:#b8c9bf;font-size:11px;line-height:1.6;margin:18px 0}.notice b{color:var(--mint)}.modalback{position:fixed;inset:0;background:#050807c9;backdrop-filter:blur(7px);z-index:10;display:none;place-items:center;padding:20px}.modalback.show{display:grid}.modal{width:min(500px,100%);background:#1a211e;border:1px solid #435248;border-radius:18px;padding:25px;box-shadow:var(--shadow)}.modal h3{font:700 20px Manrope;margin:0 0 7px}.modal p{color:var(--muted);font-size:12px;line-height:1.6}.field{display:block;margin:16px 0}.field span{display:block;font-size:10px;color:#b9c7be;margin-bottom:7px}.field input,.field select{width:100%;padding:12px 13px;background:#111714;border:1px solid #3b4941;border-radius:9px;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--mint2)}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#d6ecdf;color:#17221b;padding:12px 18px;border-radius:10px;font-size:12px;font-weight:700;transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.footer{border-top:1px solid #ffffff12;padding:22px 0 35px;color:#748078;font-size:10px;display:flex;justify-content:space-between;gap:20px}.footer b{color:#b4c5ba;letter-spacing:.1em}.hidden{display:none!important}
-@media(max-width:900px){.gallerylist{grid-template-columns:repeat(2,1fr)}.photo-grid{grid-template-columns:repeat(3,1fr)}.hero{align-items:start;flex-direction:column}.stats{gap:9px}.cover{height:160px}}
-@media(max-width:600px){.shell{padding:0 17px}.topbar{height:68px}.status{display:none}.hero{padding:36px 0 22px}.hero .primary{width:100%}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.gallerylist{grid-template-columns:1fr}.cover{height:205px}.tabs{overflow:auto}.tab{white-space:nowrap;padding:14px 12px}.clienthead{align-items:flex-start;gap:12px;flex-direction:column}.clienttools{width:100%;justify-content:space-between}.photo-grid{grid-template-columns:repeat(2,1fr);gap:8px}.clienttitle{font-size:23px}.clientfooter{align-items:stretch;flex-direction:column}.clientfooter .primary{width:100%}.footer{flex-direction:column}}
+:root{color-scheme:dark;--bg:#111714;--surface:#19211d;--surface2:#202b25;--line:#2d3a32;--text:#f0f5f0;--muted:#9aa99e;--mint:#c8e6d3;--mint2:#9ec8ae;--gold:#ddc99d;--red:#e3a096;--radius:17px;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#3c5b4540,transparent 43%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.wrap{max-width:1380px;margin:auto;padding:0 34px}.top{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center}.mark{width:38px;height:38px;border:1px solid var(--mint2);border-radius:12px;display:grid;place-items:center;color:var(--mint);font:800 20px Manrope;transform:rotate(-5deg)}.wordmark{font:800 17px Manrope;letter-spacing:.16em}.wordmark small{display:block;font:600 9px "DM Sans";letter-spacing:.2em;color:var(--muted);margin-top:3px}.topright{display:flex;align-items:center;gap:12px}.demo{border:1px solid #536c5b;background:#1c2a21;color:var(--mint);padding:7px 11px;border-radius:30px;font-size:10px;letter-spacing:.08em}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#20231e;font-size:11px;font-weight:800}.hero{padding:47px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:24px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:var(--mint2);font-weight:700}.hero h1{font:700 clamp(32px,4vw,49px)/1.08 Manrope;letter-spacing:-.045em;margin:12px 0}.hero h1 em{font-style:normal;color:var(--mint)}.hero p{max-width:610px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}.btn{border:1px solid var(--line);border-radius:10px;padding:11px 15px;background:var(--surface2);color:var(--text);font-size:11px;font-weight:700;transition:.18s}.btn:hover{border-color:#789683;transform:translateY(-1px)}.btn.primary{background:var(--mint);border-color:var(--mint);color:#17231b}.btn.primary:hover{background:#e2f3e8}.btn.ghost{background:transparent}.btn.danger{color:var(--red);border-color:#6d4944}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-top:22px;overflow:auto}.tab{background:none;border:0;color:var(--muted);padding:14px 16px;border-bottom:2px solid transparent;white-space:nowrap;font-size:11px}.tab.active{color:var(--mint);border-color:var(--mint);font-weight:700}.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}.stat{padding:17px 19px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(145deg,#202a24,#19211d)}.stat label{display:block;font-size:10px;color:var(--muted)}.stat strong{display:block;font:700 25px Manrope;margin:8px 0 4px}.stat span{font-size:10px;color:var(--mint2)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:27px 0 14px}.sectionhead h2{font:700 17px Manrope;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:5px 0 0}.tools{display:flex;gap:9px;align-items:center}.search{width:min(260px,40vw);border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 12px;border-radius:9px;font-size:11px}.filter{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:10px;border-radius:9px;font-size:11px}.gallerygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:48px}.gcard{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0;transition:.2s}.gcard:hover{border-color:#607a68;transform:translateY(-2px)}.cover{height:174px;position:relative;background:#27332c;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;opacity:.84}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101713b8,transparent 65%)}.covertag{position:absolute;z-index:1;left:13px;bottom:12px;font-size:9px;letter-spacing:.14em}.state{position:absolute;z-index:2;right:12px;top:12px;padding:6px 9px;border-radius:30px;background:#111b17d9;border:1px solid #ffffff45;font-size:9px;color:var(--mint)}.gbody{padding:15px}.gtitle{font:700 14px Manrope;overflow-wrap:anywhere}.gmeta{font-size:10px;color:var(--muted);margin-top:5px}.gprogress{height:4px;background:#303c34;border-radius:9px;margin:14px 0 8px;overflow:hidden}.gprogress i{display:block;height:100%;background:var(--mint2)}.gfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted)}.linkbtn{border:0;background:none;color:var(--mint);font-size:10px;font-weight:700;padding:4px}.empty{border:1px dashed #506356;border-radius:14px;padding:35px 20px;text-align:center;color:var(--muted);grid-column:1/-1;font-size:12px;line-height:1.7}.clienttop{display:flex;justify-content:space-between;align-items:end;gap:15px;padding:24px 0 17px}.clientname{font:700 25px Manrope;margin-top:7px}.clientdesc{font-size:11px;color:var(--muted);margin-top:5px}.clientactions{display:flex;align-items:center;gap:8px}.counter{padding:10px 13px;border-radius:10px;border:1px solid #496451;background:#1c2a21;color:var(--mint);font-size:11px;font-weight:700;white-space:nowrap}.notice{padding:13px 15px;border:1px solid #3d5144;background:#1a241e;border-radius:11px;color:#bdcbbf;font-size:10px;line-height:1.65;margin:13px 0 18px}.notice b{color:var(--mint)}.photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding-bottom:24px}.photo{position:relative;aspect-ratio:4/3;border-radius:11px;overflow:hidden;border:1px solid #ffffff15;background:#26322b;cursor:pointer}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.25s}.photo:hover img{transform:scale(1.035)}.photo.selected{outline:2px solid var(--mint);outline-offset:2px}.watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transform:rotate(-25deg);font:800 12px Manrope;letter-spacing:.14em;color:#fff9;text-shadow:0 2px 5px #000}.heart{position:absolute;right:9px;top:9px;width:31px;height:31px;border-radius:50%;border:1px solid #ffffff66;background:#101b17d9;color:white;font-size:16px}.photo.selected .heart{background:var(--mint);color:#18231c;border-color:var(--mint)}.photono{position:absolute;left:9px;bottom:8px;padding:4px 6px;border-radius:5px;background:#101b17d9;color:white;font-size:9px}.clientfooter{border-top:1px solid var(--line);padding:17px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:18px}.clientfooter p{max-width:650px;color:var(--muted);font-size:10px;line-height:1.6;margin:0}.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}.step{padding:19px;border:1px solid var(--line);background:var(--surface);border-radius:14px}.step small{color:var(--mint2);font-size:9px;letter-spacing:.14em}.step h3{font:700 17px Manrope;margin:10px 0 6px}.step p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0 40px}.principle{padding:16px;border:1px solid var(--line);border-radius:12px;background:#19211d}.principle b{display:block;font:700 12px Manrope;margin-bottom:6px}.principle span{font-size:10px;color:var(--muted);line-height:1.6}.footer{border-top:1px solid #ffffff12;padding:20px 0 30px;color:#748078;font-size:10px;display:flex;justify-content:space-between;gap:18px}.footer b{color:#c0d0c5;letter-spacing:.1em}.modalback{position:fixed;inset:0;background:#050807d9;backdrop-filter:blur(8px);z-index:10;display:none;place-items:center;padding:18px}.modalback.show{display:grid}.modal{width:min(510px,100%);max-height:90vh;overflow:auto;background:#1a231e;border:1px solid #4a5c4e;border-radius:17px;padding:24px;box-shadow:var(--shadow)}.modal h3{font:700 20px Manrope;margin:0 0 7px}.modal>p{font-size:11px;line-height:1.6;color:var(--muted)}.field{display:block;margin:14px 0}.field span{display:block;font-size:10px;color:#c2cec5;margin-bottom:6px}.field input,.field select{width:100%;padding:11px 12px;background:#111814;border:1px solid #3c4a40;border-radius:8px;color:white;font-size:12px}.field input:focus,.field select:focus{outline:2px solid var(--mint2)}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);opacity:0;background:#d8efe0;color:#17221b;padding:11px 16px;border-radius:9px;font-size:11px;font-weight:700;z-index:20;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.legal{color:var(--gold)}.hidden{display:none!important}
+@media(max-width:950px){.gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{height:155px}}
+@media(max-width:620px){.wrap{padding:0 16px}.top{height:66px}.demo{display:none}.hero{padding:32px 0 18px;align-items:stretch;flex-direction:column}.hero .btn{width:100%}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat:last-child{grid-column:1/-1}.gallerygrid{grid-template-columns:1fr}.cover{height:190px}.sectionhead{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{width:100%;min-width:0;flex:1}.clienttop{align-items:flex-start;flex-direction:column}.clientactions{width:100%;justify-content:space-between}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clientname{font-size:22px}.clientfooter{align-items:stretch;flex-direction:column}.clientfooter .btn{width:100%}.howgrid{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="topbar">
- <div class="brand"><div class="brandmark">V</div><div class="brandname">VIDRIERA<small>PREVISUALIZACIÓN FOTOGRÁFICA</small></div></div>
- <div class="topright"><span class="status">● ENTORNO DE DEMOSTRACIÓN</span><div class="avatar">VM</div></div>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark" aria-hidden="true">V</div><div class="wordmark">VIDRIERA<small>PREVISUALIZACIÓN FOTOGRÁFICA</small></div></div>
+ <div class="topright"><span class="demo">● PROTOTIPO INTERACTIVO</span><div class="avatar" aria-label="Perfil de demostración">VM</div></div>
 </header>
 <main>
 <section id="dashboard">
- <div class="hero"><div><div class="eyebrow">Espacio de trabajo · Fotografía</div><h1>Tu trabajo, primero<br>se <span style="color:var(--mint)">muestra.</span></h1><p>Un espacio privado para que tus clientes recorran las fotografías, elijan sus favoritas y te envíen una selección clara. La entrega final sigue siempre en tus manos.</p></div><button class="primary" id="newGallery">＋ Crear galería de muestra</button></div>
- <nav class="tabs"><button class="tab active" data-tab="galleries">Mis galerías</button><button class="tab" data-tab="client">Vista del cliente</button><button class="tab" data-tab="how">Cómo funciona</button></nav>
- <section id="galleries" class="tabcontent active">
-  <div class="stats"><div class="stat"><label>Galerías de demostración</label><strong id="total">03</strong><span>Espacios de muestra</span></div><div class="stat"><label>Fotografías disponibles</label><strong>48</strong><span>Previsualizaciones</span></div><div class="stat"><label>Selecciones recibidas</label><strong id="selectedTotal">08</strong><span>Ejemplo ilustrativo</span></div></div>
-  <div class="sectionhead"><div><h2>Galerías recientes</h2><p>Organizá cada sesión en un espacio independiente.</p></div><button class="secondary" id="clientPreview">Ver como cliente ↗</button></div>
-  <div class="gallerylist" id="galleryList"></div>
+ <div class="hero"><div><div class="eyebrow">Estudio fotográfico · Espacio de trabajo</div><h1>Tu trabajo merece<br>una buena <em>vidriera.</em></h1><p>Presentá tus fotografías, facilitá la elección de tus clientes y recibí una selección ordenada. Vos conservás el control de los originales, el cobro y la entrega final.</p></div><button class="btn primary" id="newGallery">＋ Crear galería</button></div>
+ <nav class="tabs" aria-label="Secciones principales"><button class="tab active" data-tab="galleries" aria-selected="true">Mis galerías</button><button class="tab" data-tab="client" aria-selected="false">Vista del cliente</button><button class="tab" data-tab="how" aria-selected="false">Cómo funciona</button></nav>
+ <section id="galleries" class="view active">
+  <div class="stats">
+   <div class="stat"><label>Galerías en este dispositivo</label><strong id="total">03</strong><span>Datos de demostración</span></div>
+   <div class="stat"><label>Fotos de muestra</label><strong id="photoTotal">12</strong><span>Imágenes ilustrativas por galería</span></div>
+   <div class="stat"><label>Selecciones confirmadas</label><strong id="confirmedTotal">01</strong><span>Guardadas en esta demostración</span></div>
+  </div>
+  <div class="sectionhead"><div><h2>Tus espacios de selección</h2><p>Una galería independiente para cada sesión.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar sesión o cliente…" aria-label="Buscar galerías"><select class="filter" id="filter" aria-label="Filtrar galerías"><option value="all">Todas</option><option value="open">Abiertas</option><option value="confirmed">Confirmadas</option></select></div></div>
+  <div class="gallerygrid" id="galleryList" aria-live="polite"></div>
  </section>
- <section id="client" class="tabcontent">
-  <div class="clienthead"><div><div class="eyebrow">Galería privada · Vista de cliente</div><div class="clienttitle" id="clientGalleryTitle">Sesión editorial · Colección 01</div><div class="clientnote">Revisá las imágenes y marcá las que quieras incluir en tu selección.</div></div><div class="clienttools"><span class="counter" id="counter">0 / 12 elegidas</span><button class="secondary" id="clearSelection">Limpiar selección</button></div></div>
-  <div class="notice"><b>Previsualizaciones protegidas.</b> Estas imágenes son muestras para revisar y seleccionar. No son archivos finales ni están habilitadas para descarga. La selección se envía al fotógrafo para continuar el trabajo.</div>
+ <section id="client" class="view">
+  <div class="clienttop"><div><div class="eyebrow">Experiencia del cliente · Modo de muestra</div><div class="clientname" id="clientGalleryTitle">Retratos · Colección de otoño</div><div class="clientdesc" id="clientMeta">Una selección preparada para vos.</div></div><div class="clientactions"><span class="counter" id="counter" aria-live="polite">0 / 12 elegidas</span><button class="btn ghost" id="clearSelection">Limpiar</button></div></div>
+  <div class="notice"><b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.</div>
   <div class="photo-grid" id="photoGrid"></div>
-  <div class="clientfooter"><p>Al confirmar, compartís tu selección con el fotógrafo. Esta plataforma no procesa pagos ni entrega fotografías finales. <span style="color:#d8c49a">Demostración: los cambios se guardan únicamente en este navegador.</span></p><button class="primary" id="submitSelection">Confirmar selección →</button></div>
+  <div class="clientfooter"><p id="clientFootnote">Al confirmar, se registra una lista de imágenes elegidas. En esta demostración, los datos se guardan únicamente en este navegador. No se envían al fotógrafo.</p><button class="btn primary" id="submitSelection">Confirmar selección →</button></div>
  </section>
- <section id="how" class="tabcontent">
-  <div class="sectionhead"><div><h2>Una etapa. Una función. Sin confusiones.</h2><p>VIDRIERA acompaña el proceso previo a la entrega.</p></div></div>
-  <div class="stats"><div class="stat"><label>01 · Fotógrafo</label><strong>Publica</strong><span>Prepara una galería de muestras.</span></div><div class="stat"><label>02 · Cliente</label><strong>Selecciona</strong><span>Visualiza y marca sus favoritas.</span></div><div class="stat"><label>03 · Fotógrafo</label><strong>Recibe</strong><span>Continúa el trabajo fuera de VIDRIERA.</span></div></div>
-  <div class="notice"><b>Alcance del producto:</b> VIDRIERA no vende, cobra, edita ni entrega archivos originales. Tampoco promete impedir absolutamente las capturas de pantalla. La protección se basa en acceso controlado, previsualizaciones reducidas, marca de agua y buenas prácticas de privacidad.</div>
-  <div class="sectionhead"><div><h2>Principios de diseño</h2><p>La experiencia tiene que ser simple para cualquier cliente, desde cualquier dispositivo.</p></div></div>
-  <div class="gallerylist" style="grid-template-columns:repeat(2,1fr)">
-   <article class="stat"><label>PRIVACIDAD</label><strong>Acceso controlado</strong><span>Enlaces privados, contraseña y vencimiento en la versión de servidor.</span></article>
-   <article class="stat"><label>CLARIDAD</label><strong>Selección simple</strong><span>Favoritos, límite configurable y confirmación explícita.</span></article>
-   <article class="stat"><label>CONTROL</label><strong>El fotógrafo decide</strong><span>La plataforma no administra el pago ni la entrega final.</span></article>
-   <article class="stat"><label>HONESTIDAD</label><strong>Protección realista</strong><span>Obstaculiza la copia casual, sin prometer lo técnicamente imposible.</span></article>
+ <section id="how" class="view">
+  <div class="sectionhead"><div><h2>Un flujo simple, de principio a fin.</h2><p>VIDRIERA resuelve solamente la etapa previa a la entrega.</p></div></div>
+  <div class="howgrid">
+   <article class="step"><small>01 · FOTÓGRAFO</small><h3>Presenta</h3><p>Organiza una galería con previsualizaciones de una sesión y comparte el acceso con su cliente.</p></article>
+   <article class="step"><small>02 · CLIENTE</small><h3>Selecciona</h3><p>Recorre las imágenes desde el celular o la computadora, marca favoritas y respeta el límite acordado.</p></article>
+   <article class="step"><small>03 · FOTÓGRAFO</small><h3>Recibe</h3><p>Consulta una selección identificada y continúa por sus propios medios con el trabajo, el cobro y la entrega.</p></article>
+  </div>
+  <div class="notice"><b>Alcance deliberado:</b> VIDRIERA no vende, cotiza, cobra, edita ni entrega fotografías originales. Tampoco promete impedir todas las capturas de pantalla: cualquier imagen visible puede fotografiarse con otro dispositivo.</div>
+  <div class="sectionhead"><div><h2>Principios del producto</h2><p>Confianza para el fotógrafo. Claridad para el cliente.</p></div></div>
+  <div class="principles">
+   <article class="principle"><b>Privacidad desde el diseño</b><span>Los originales deben permanecer en almacenamiento privado y nunca exponerse en el navegador del cliente.</span></article>
+   <article class="principle"><b>Selección verificable</b><span>La versión real debe registrar qué imágenes fueron elegidas, cuándo se confirmó y si hubo cambios posteriores.</span></article>
+   <article class="principle"><b>Control del profesional</b><span>El fotógrafo puede cerrar, vencer o revocar el acceso a cada galería.</span></article>
+   <article class="principle"><b>Protección sin promesas falsas</b><span>Previews reducidas, marca de agua aplicada en servidor y acceso controlado reducen la copia casual, pero no eliminan el riesgo.</span></article>
   </div>
  </section>
 </section>
 </main>
-<footer class="footer"><span><b>VIDRIERA</b> · Un espacio para mirar, elegir y continuar.</span><span>Concepto y desarrollo · Ocarina Producciones</span></footer>
+<footer class="footer"><span><b>VIDRIERA</b> · Mirar. Elegir. Confirmar.</span><span>Concepto y desarrollo · Ocarina Producciones</span></footer>
 </div>
-<div class="modalback" id="modal"><div class="modal"><h3>Nueva galería</h3><p>Creá un espacio de muestra. Esta versión es una demostración visual: todavía no publica archivos ni crea enlaces privados reales.</p><label class="field"><span>Nombre de la sesión</span><input id="galleryName" placeholder="Ej. Retratos de familia"></label><label class="field"><span>Nombre del cliente</span><input id="clientName" placeholder="Ej. María"></label><label class="field"><span>Límite de selección</span><select id="limit"><option value="10">10 fotografías</option><option value="15" selected>15 fotografías</option><option value="20">20 fotografías</option><option value="0">Sin límite</option></select></label><div class="modalactions"><button class="secondary" id="cancelModal">Cancelar</button><button class="primary" id="createGallery">Crear demostración</button></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="modalback" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><h3 id="modalTitle">Crear una galería</h3><p>Completá los datos de la sesión. En esta versión se crea un espacio de demostración en este dispositivo; todavía no se cargan fotos ni se genera un enlace privado real.</p>
+  <label class="field"><span>Nombre de la sesión</span><input id="galleryName" maxlength="70" placeholder="Ej. Retratos de familia"></label>
+  <label class="field"><span>Nombre del cliente</span><input id="clientName" maxlength="50" placeholder="Ej. María"></label>
+  <label class="field"><span>Máximo de fotografías a elegir</span><select id="limit"><option value="5">5 fotografías</option><option value="10" selected>10 fotografías</option><option value="12">12 fotografías</option><option value="0">Sin límite</option></select></label>
+  <div class="modalactions"><button class="btn" id="cancelModal">Cancelar</button><button class="btn primary" id="createGallery">Crear demostración</button></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+"use strict";
+const STORE="vidriera-demo-v2";
 const photos=[
- ["https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=75","01"],
- ["https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=75","02"],
- ["https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=75","03"],
- ["https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=75","04"],
- ["https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=75","05"],
- ["https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=900&q=75","06"],
- ["https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=75","07"],
- ["https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=900&q=75","08"],
- ["https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=75","09"],
- ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=75","10"],
- ["https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=900&q=75","11"],
- ["https://images.unsplash.com/photo-1504593811423-6dd665756598?w=900&q=75","12"]
+ ["https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=75","IMG_001"],
+ ["https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=75","IMG_002"],
+ ["https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=75","IMG_003"],
+ ["https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=75","IMG_004"],
+ ["https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=75","IMG_005"],
+ ["https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=900&q=75","IMG_006"],
+ ["https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=75","IMG_007"],
+ ["https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=900&q=75","IMG_008"],
+ ["https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=75","IMG_009"],
+ ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=75","IMG_010"],
+ ["https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=900&q=75","IMG_011"],
+ ["https://images.unsplash.com/photo-1504593811423-6dd665756598?w=900&q=75","IMG_012"]
 ];
-let galleries=[
- {name:"Retratos · Colección de otoño",client:"María G.",count:24,limit:12,chosen:8,date:"Actualizada hoy",cover:photos[0][0]},
- {name:"Sesión familiar",client:"Familia R.",count:16,limit:10,chosen:0,date:"Ayer",cover:photos[4][0]},
- {name:"Editorial de estudio",client:"Proyecto editorial",count:8,limit:0,chosen:0,date:"Hace 3 días",cover:photos[6][0]}
+const initial=[
+ {id:"g-001",name:"Retratos · Colección de otoño",client:"María G.",limit:8,selected:["IMG_001","IMG_003","IMG_005"],confirmed:true,updated:"Ejemplo inicial"},
+ {id:"g-002",name:"Sesión familiar",client:"Familia R.",limit:10,selected:[],confirmed:false,updated:"Ejemplo inicial"},
+ {id:"g-003",name:"Editorial de estudio",client:"Proyecto editorial",limit:0,selected:[],confirmed:false,updated:"Ejemplo inicial"}
 ];
-let activeGallery=0, selected=new Set();
+let galleries=loadData(),activeId=galleries[0]?.id||null;
 const $=id=>document.getElementById(id);
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
-function renderGalleries(){
- $("galleryList").innerHTML=galleries.map((g,i)=>'<article class="gcard"><div class="cover"><img src="'+g.cover+'" alt=""><span class="private">◈ PRIVADA · DEMO</span><span class="coverlabel">PREVISUALIZACIÓN</span></div><div class="gbody"><div class="gtitle">'+g.name+'</div><div class="gmeta">'+g.client+' · '+g.count+' fotografías</div><div class="progress"><i style="width:'+Math.min(100,g.limit?g.chosen/g.limit*100:25)+'%"></i></div><div class="gfoot"><span>'+g.chosen+' seleccionadas · '+g.date+'</span><button class="open" data-open="'+i+'">Abrir galería →</button></div></div></article>').join("");
+function loadData(){
+ try{const raw=localStorage.getItem(STORE);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed;}}catch(e){}
+ return initial.map(g=>({...g,selected:[...g.selected]}));
+}
+function saveData(){try{localStorage.setItem(STORE,JSON.stringify(galleries));}catch(e){toast("No se pudo guardar en este navegador.");}}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2600);}
+function activeGallery(){return galleries.find(g=>g.id===activeId)||galleries[0];}
+function switchTab(name){
+ document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle("active",on);t.setAttribute("aria-selected",String(on));});
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
+ if(name==="client")renderClient();
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchTab(t.dataset.tab)));
+function renderDashboard(){
+ const q=$("search").value.trim().toLocaleLowerCase("es"),filter=$("filter").value;
+ const list=galleries.filter(g=>(g.name+" "+g.client).toLocaleLowerCase("es").includes(q)&&(filter==="all"||(filter==="confirmed"?g.confirmed:!g.confirmed)));
  $("total").textContent=String(galleries.length).padStart(2,"0");
- document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openClient(Number(b.dataset.open))));
+ $("photoTotal").textContent=String(photos.length);
+ $("confirmedTotal").textContent=String(galleries.filter(g=>g.confirmed).length).padStart(2,"0");
+ const host=$("galleryList");
+ if(!list.length){host.innerHTML='<div class="empty">No encontramos galerías con ese criterio.<br>Probá otra búsqueda o creá una nueva sesión.</div>';return;}
+ host.innerHTML=list.map(g=>{
+ const idx=galleries.indexOf(g),pct=g.limit?Math.min(100,g.selected.length/g.limit*100):Math.min(100,g.selected.length/12*100);
+ return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state">'+(g.confirmed?"✓ CONFIRMADA":"● ABIERTA")+'</span><span class="covertag">GALERÍA DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' imágenes de muestra</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" · máximo "+g.limit:" · sin límite")+'</span><button class="linkbtn" data-open="'+safeText(g.id)+'">Abrir →</button></div></div></article>';
+ }).join("");
+ host.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{activeId=b.dataset.open;switchTab("client");}));
 }
-function renderPhotos(){
- const g=galleries[activeGallery];$("clientGalleryTitle").textContent=g.name;
- $("counter").textContent=selected.size+" / "+(g.limit||"∞")+" elegidas";
- $("photoGrid").innerHTML=photos.map(([src,n])=>'<div class="photo '+(selected.has(n)?"selected":"")+'" data-photo="'+n+'"><img src="'+src+'" alt="Previsualización '+n+'" loading="lazy"><span class="watermark">VIDRIERA · MUESTRA</span><button class="heart" aria-label="Marcar favorita">'+(selected.has(n)?"♥":"♡")+'</button><span class="photono">IMG_'+n+'</span></div>').join("");
- document.querySelectorAll("[data-photo]").forEach(el=>el.addEventListener("click",()=>togglePhoto(el.dataset.photo)));
+function renderClient(){
+ const g=activeGallery();if(!g){$("clientGalleryTitle").textContent="Todavía no hay galerías";$("photoGrid").innerHTML="";return;}
+ $("clientGalleryTitle").textContent=g.name;
+ $("clientMeta").textContent="Para "+g.client+" · "+(g.confirmed?"Selección confirmada en esta demostración":"Elegí tus favoritas y confirmá al terminar.");
+ $("counter").textContent=g.selected.length+" / "+(g.limit||"∞")+" elegidas";
+ $("clientFootnote").textContent=g.confirmed?"Esta galería ya tiene una selección confirmada en la demostración. Podés modificarla y volver a confirmar; en un sistema real, los cambios quedarían versionados.":"La confirmación se guarda solamente en este navegador. No se envía al fotógrafo ni genera una orden de trabajo.";
+ $("submitSelection").textContent=g.confirmed?"Actualizar selección (demo) →":"Confirmar selección →";
+ $("photoGrid").innerHTML=photos.map(([src,id])=>{
+ const chosen=g.selected.includes(id);
+ return '<button type="button" class="photo '+(chosen?"selected":"")+'" data-photo="'+id+'" aria-pressed="'+chosen+'" aria-label="'+(chosen?"Quitar ":"Elegir ")+'fotografía '+id+'"><img src="'+src+'" alt="Previsualización de muestra '+id+'" loading="lazy"><span class="watermark" aria-hidden="true">VIDRIERA · MUESTRA</span><span class="heart" aria-hidden="true">'+(chosen?"♥":"♡")+'</span><span class="photono">'+id+'</span></button>';
+ }).join("");
+ $("photoGrid").querySelectorAll("[data-photo]").forEach(b=>b.addEventListener("click",()=>togglePhoto(b.dataset.photo)));
 }
-function togglePhoto(n){
- const g=galleries[activeGallery];
- if(selected.has(n))selected.delete(n);
- else if(g.limit&&selected.size>=g.limit){toast("Alcanzaste el límite de "+g.limit+" fotografías.");return}
- else selected.add(n);
- renderPhotos();
+function togglePhoto(id){
+ const g=activeGallery();if(!g)return;
+ const pos=g.selected.indexOf(id);
+ if(pos>=0)g.selected.splice(pos,1);
+ else if(g.limit&&g.selected.length>=g.limit){toast("Llegaste al máximo de "+g.limit+" fotografías.");return;}
+ else g.selected.push(id);
+ g.confirmed=false;g.updated="Modificada en esta demostración";saveData();renderClient();renderDashboard();
 }
-function openClient(i){activeGallery=i;selected=new Set();document.querySelector('[data-tab="client"]').click();renderPhotos()}
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tabcontent").forEach(x=>x.classList.remove("active"));t.classList.add("active");$(t.dataset.tab).classList.add("active");if(t.dataset.tab==="client")renderPhotos()}));
-$("clientPreview").onclick=()=>openClient(0);
-$("clearSelection").onclick=()=>{selected.clear();renderPhotos();toast("Selección limpiada.")};
-$("submitSelection").onclick=()=>{if(!selected.size){toast("Primero marcá al menos una fotografía.");return}toast("Demo: "+selected.size+" fotografías seleccionadas. En producción se enviaría al fotógrafo.");};
-$("newGallery").onclick=()=>$("modal").classList.add("show");
-$("cancelModal").onclick=()=>$("modal").classList.remove("show");
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
-$("createGallery").onclick=()=>{
- const name=$("galleryName").value.trim(),client=$("clientName").value.trim();
- if(!name||!client){toast("Completá el nombre de la sesión y del cliente.");return}
- galleries.unshift({name,client,count:12,limit:Number($("limit").value),chosen:0,date:"Recién creada",cover:photos[galleries.length%photos.length][0]});
- $("galleryName").value="";$("clientName").value="";$("modal").classList.remove("show");renderGalleries();toast("Galería de demostración creada.");document.querySelector('[data-tab="galleries"]').click();
-};
-renderGalleries();renderPhotos();
+$("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;g.selected=[];g.confirmed=false;saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
+$("submitSelection").addEventListener("click",()=>{
+ const g=activeGallery();if(!g)return;if(!g.selected.length){toast("Elegí al menos una fotografía antes de confirmar.");return;}
+ g.confirmed=true;g.updated="Confirmada en esta demostración";saveData();renderClient();renderDashboard();toast("Selección confirmada en este dispositivo.");
+});
+$("search").addEventListener("input",renderDashboard);$("filter").addEventListener("change",renderDashboard);
+function openModal(){$("modal").classList.add("show");$("galleryName").focus();}
+function closeModal(){$("modal").classList.remove("show");$("newGallery").focus();}
+$("newGallery").addEventListener("click",openModal);$("cancelModal").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("show"))closeModal();});
+$("createGallery").addEventListener("click",()=>{
+ const name=$("galleryName").value.trim(),client=$("clientName").value.trim(),limit=Number($("limit").value);
+ if(!name||!client){toast("Completá el nombre de la sesión y del cliente.");return;}
+ const g={id:"g-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),name,client,limit,selected:[],confirmed:false,updated:"Creada en esta demostración"};
+ galleries.unshift(g);activeId=g.id;saveData();$("galleryName").value="";$("clientName").value="";closeModal();renderDashboard();switchTab("client");toast("Galería de demostración creada.");
+});
+renderDashboard();renderClient();
 </script>
-</body></html>
+</body>
+</html>
