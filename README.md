@@ -57,5 +57,6 @@ Se incorporó un módulo inicial en `src/preview-pipeline.js` que genera una cop
 
 - [Documentación del motor de previews](docs/PREVIEW-PIPELINE.md)
 - [Pruebas de aceptación y seguridad](docs/ACCEPTANCE-TESTS.md)
+- [Laboratorio local para probar previews](tools/preview-lab.html)
 
 **Estado:** el módulo está implementado y versionado, pero todavía no está conectado al panel ni al almacenamiento privado. No subir fotografías reales de clientes hasta desplegar y probar autenticación, buckets privados, autorización de previews y revocación de enlaces.
