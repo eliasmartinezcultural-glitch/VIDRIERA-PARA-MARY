@@ -24,6 +24,8 @@
 - [x] Definir buckets privados separados para originales y previews.
 - [x] Definir contrato de API y operaciones de servidor.
 - [x] Definir proceso de marca de agua y eliminación EXIF/GPS.
+- [x] Implementar módulo de navegador para generar previews reducidas, marcadas y recomprimidas.
+- [x] Documentar parámetros y pruebas de aceptación de la pipeline.
 - [ ] Crear proyecto Supabase con autorización del propietario.
 - [ ] Revisar y ejecutar SQL en proyecto nuevo.
 - [ ] Crear buckets privados y aplicar políticas.
@@ -34,6 +36,7 @@
 ## Fase 3 — MVP funcional para Mary
 - [ ] Inicio de sesión privado para fotógrafa.
 - [ ] Crear, editar, cerrar y archivar galerías.
+- [ ] Conectar el módulo de previews al formulario de carga de Mary.
 - [ ] Subir múltiples fotografías con progreso y manejo de errores.
 - [ ] Mantener originales privados.
 - [ ] Procesar previews reducidas, marcadas y sin EXIF/GPS.
