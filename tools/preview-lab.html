@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111714">
+<title>VIDRIERA · Laboratorio de previsualizaciones</title>
+<style>
+:root{color-scheme:dark;--bg:#111714;--panel:#1b241e;--line:#35453a;--text:#edf4ee;--muted:#a8b5ab;--mint:#c8e6d3;--warn:#e8d2a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#314b393d,transparent 45%),var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}.wrap{max-width:960px;margin:auto;padding:24px 18px 50px}.brand{font-size:12px;letter-spacing:.2em;color:var(--mint);font-weight:800}.tag{display:inline-block;margin-top:20px;padding:5px 9px;border:1px solid #6b6041;border-radius:20px;color:var(--warn);font-size:11px}.hero{margin:14px 0 24px}.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.04em;margin:0 0 10px}.hero p{max-width:680px;color:var(--muted);font-size:14px}.panel{border:1px solid var(--line);border-radius:17px;background:#1a231e;padding:20px;margin:16px 0}.drop{display:block;border:1px dashed #738b79;border-radius:13px;padding:28px 18px;text-align:center;background:#202c24;cursor:pointer}.drop strong{display:block;font-size:16px}.drop span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.drop input{display:block;margin:16px auto 0;max-width:100%;font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{border:1px solid var(--line);border-radius:9px;padding:11px 15px;background:#28352c;color:var(--text);font-weight:700;cursor:pointer}.btn.primary{background:var(--mint);color:#18231b;border-color:var(--mint)}.btn:disabled{opacity:.45;cursor:not-allowed}.status{min-height:24px;color:var(--mint);font-size:13px;margin-top:12px}.preview{display:none}.preview.show{display:block}.preview img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#0b100d;border-radius:10px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{padding:12px;border-radius:10px;background:#121a15;border:1px solid var(--line)}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{display:block;margin-top:4px;font-size:15px}.notice{font-size:12px;color:var(--muted);line-height:1.7}.notice strong{color:var(--warn)}footer{font-size:11px;color:#849187;margin-top:28px}@media(max-width:560px){.metrics{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">VIDRIERA</div>
+  <div class="tag">LABORATORIO LOCAL · NO PUBLICA NI SUBE ARCHIVOS</div>
+  <header class="hero">
+    <h1>Preparar una previsualización protegida.</h1>
+    <p>Probá cómo queda una copia reducida con marca de agua incorporada. El archivo se procesa en este navegador: no se envía a ningún servidor.</p>
+  </header>
+  <section class="panel">
+    <label class="drop">
+      <strong>Elegí una fotografía original</strong>
+      <span>JPG, PNG o WebP · máximo 25 MB · no se almacena ni se sube</span>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+    </label>
+    <div class="actions">
+      <button class="btn primary" id="make" disabled>Generar previsualización</button>
+      <a class="btn" id="download" hidden download="vidriera-preview.jpg">Guardar preview de prueba</a>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">Esperando una fotografía.</div>
+  </section>
+  <section class="panel preview" id="result">
+    <h2 style="font-size:18px;margin:0 0 14px">Resultado</h2>
+    <img id="image" alt="Previsualización generada con marca de agua">
+    <div class="metrics">
+      <div class="metric"><small>Dimensiones de salida</small><b id="dimensions">—</b></div>
+      <div class="metric"><small>Tamaño de la preview</small><b id="size">—</b></div>
+      <div class="metric"><small>Formato</small><b>JPEG · marca rasterizada</b></div>
+    </div>
+  </section>
+  <section class="panel notice">
+    <strong>Importante:</strong> esta herramienta solo prueba la preparación de la imagen. No crea una galería privada, no protege el original en la nube y no bloquea capturas. No uses fotos de clientes hasta que esté desplegado y probado el backend privado.
+  </section>
+  <footer>VIDRIERA · Herramienta interna de prueba · Ocarina Producciones</footer>
+</main>
+<script type="module">
+import { createWatermarkedPreview } from "../src/preview-pipeline.js";
+const $ = id => document.getElementById(id);
+let selected = null;
+let currentUrl = null;
+$("file").addEventListener("change", () => {
+  selected = $("file").files?.[0] || null;
+  $("make").disabled = !selected;
+  $("result").classList.remove("show");
+  $("download").hidden = true;
+  $("status").textContent = selected ? "Archivo seleccionado: " + selected.name : "Esperando una fotografía.";
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  currentUrl = null;
+});
+$("make").addEventListener("click", async () => {
+  if (!selected) return;
+  $("make").disabled = true;
+  $("status").textContent = "Procesando en este dispositivo…";
+  try {
+    const result = await createWatermarkedPreview(selected);
+    if (currentUrl) URL.revokeObjectURL(currentUrl);
+    currentUrl = URL.createObjectURL(result.blob);
+    $("image").src = currentUrl;
+    $("dimensions").textContent = result.width + " × " + result.height + " px";
+    $("size").textContent = (result.blob.size / 1024).toFixed(0) + " KB";
+    $("download").href = currentUrl;
+    $("download").hidden = false;
+    $("result").classList.add("show");
+    $("status").textContent = "Previsualización lista. El original no fue modificado ni enviado.";
+  } catch (error) {
+    $("status").textContent = error?.message || "No se pudo procesar la fotografía.";
+  } finally {
+    $("make").disabled = !selected;
+  }
+});
+window.addEventListener("pagehide", () => { if (currentUrl) URL.revokeObjectURL(currentUrl); });
+</script>
+</body>
+</html>
