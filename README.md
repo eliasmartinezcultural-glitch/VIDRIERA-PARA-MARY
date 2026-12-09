@@ -10,9 +10,9 @@ VIDRIERA es una herramienta en desarrollo para fotógrafos. Mary podrá subir fo
 
 **Versión 2.0 — prototipo de experiencia interactivo. Backend diseñado, aún no desplegado.**
 
-La interfaz de demostración permite crear galerías locales, buscar, filtrar, elegir fotos de muestra, aplicar límites y confirmar una selección en el mismo navegador.
+La interfaz de demostración permite crear galerías locales, buscar, filtrar, elegir fotos de muestra, aplicar límites y confirmar una selección en el mismo navegador. También incorpora una herramienta local para preparar previews con marca de agua desde el panel, sin subir archivos.
 
-**Todavía no permite subir fotos reales ni compartir galerías reales.** No tiene autenticación, backend, base de datos ni almacenamiento remoto. No usar con fotografías privadas de clientes.
+**Todavía no permite subir fotos a un servidor ni compartir galerías reales.** La preparación de previews ocurre localmente en el navegador y no equivale a una carga segura. No tiene autenticación, backend, base de datos ni almacenamiento remoto. No usar con fotografías privadas de clientes.
 
 ## Arquitectura prevista
 
@@ -60,3 +60,8 @@ Se incorporó un módulo inicial en `src/preview-pipeline.js` que genera una cop
 - [Laboratorio local para probar previews](tools/preview-lab.html)
 
 **Estado:** el módulo está implementado y versionado, pero todavía no está conectado al panel ni al almacenamiento privado. No subir fotografías reales de clientes hasta desplegar y probar autenticación, buckets privados, autorización de previews y revocación de enlaces.
+
+
+## Prueba local desde el panel
+
+La pestaña **Preparar fotos** permite seleccionar hasta 20 archivos JPG, PNG o WebP y generar copias marcadas en el navegador. Los originales no se modifican ni se transmiten. Es una herramienta de preparación y validación visual, no un sistema de almacenamiento ni una galería compartida. La versión de servidor debe volver a validar y procesar las imágenes antes de hacerlas visibles a clientes.
