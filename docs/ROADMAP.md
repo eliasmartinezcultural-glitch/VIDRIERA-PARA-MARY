@@ -6,7 +6,7 @@
 - [x] Selección de favoritas y contador.
 - [x] Límite de selección en la demostración.
 - [x] Creación local de galerías de demostración.
-- [x] Documentación inicial del producto.
+- [x] Documentación inicial del producto.\n- [x] Separar reglas de negocio de la interfaz en `src/gallery-domain.js`.\n- [x] Validar datos de sesión y límite de selección en un módulo reutilizable.\n- [x] Implementar estados locales borrador/confirmada y reversión a borrador al modificar favoritas.\n- [x] Agregar pruebas automatizadas sin dependencias externas.\n- [x] Configurar GitHub Actions para ejecutar pruebas en cambios de `main` y pull requests.
 
 **Límite:** el prototipo no carga fotos a un servidor, no genera enlaces reales ni sincroniza selecciones.
 
@@ -27,7 +27,7 @@
 - [x] Implementar módulo de navegador para generar previews reducidas, marcadas y recomprimidas.
 - [x] Integrar la preparación local de previews en el panel de trabajo de Mary (sin subida remota).
 - [x] Documentar parámetros y pruebas de aceptación de la pipeline.
-- [ ] Crear proyecto Supabase con autorización del propietario.
+- [ ] Crear proyecto Supabase con autorización del propietario.\n- [ ] Portar reglas de `src/gallery-domain.js` a validaciones de servidor y pruebas de integración.
 - [ ] Revisar y ejecutar SQL en proyecto nuevo.
 - [ ] Crear buckets privados y aplicar políticas.
 - [ ] Desplegar y probar Edge Functions.
