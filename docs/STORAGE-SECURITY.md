@@ -29,7 +29,7 @@ with check (
   and (storage.foldername(name))[1] = auth.uid()::text
   and exists (
     select 1 from public.galleries g
-    where g.id = ((storage.foldername(name))[2])::uuid
+    where g.id::text = (storage.foldername(name))[2]
       and g.owner_id = auth.uid()
   )
 );
@@ -41,7 +41,7 @@ using (
   and (storage.foldername(name))[1] = auth.uid()::text
   and exists (
     select 1 from public.galleries g
-    where g.id = ((storage.foldername(name))[2])::uuid
+    where g.id::text = (storage.foldername(name))[2]
       and g.owner_id = auth.uid()
   )
 );
@@ -53,7 +53,7 @@ using (
   and (storage.foldername(name))[1] = auth.uid()::text
   and exists (
     select 1 from public.galleries g
-    where g.id = ((storage.foldername(name))[2])::uuid
+    where g.id::text = (storage.foldername(name))[2]
       and g.owner_id = auth.uid()
   )
 );
