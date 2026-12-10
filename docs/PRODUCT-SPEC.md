@@ -97,3 +97,32 @@ VIDRIERA es una herramienta de previsualización y selección fotográfica. Es l
 - El fotógrafo puede consultar la selección y exportar nombres.
 - Un acceso revocado o vencido deja de funcionar.
 - Los errores y estados de carga son comprensibles en celular.
+
+
+## 9. Modelo de estados (criterio definitivo)
+
+Mantener separados los estados de la galería, del procesamiento de fotografías y de la selección:
+
+### Galería
+- `draft`: preparación privada, no compartible.
+- `active`: publicada y accesible mediante un permiso vigente.
+- `closed`: cerrada por el fotógrafo; el acceso del cliente queda bloqueado.
+- `archived`: fuera de la operación habitual; restauración solo por el fotógrafo.
+
+### Fotografía
+- `queued`: esperando carga.
+- `uploading`: en transferencia.
+- `processing`: validación y generación de previews.
+- `ready`: disponible para la galería.
+- `failed`: requiere reintento o eliminación.
+
+### Selección
+- `draft`: cliente puede modificar favoritas.
+- `confirmed`: selección enviada y versionada.
+- `reopened`: estado operativo derivado; se crea una nueva versión editable, sin borrar la confirmación anterior.
+
+La confirmación **no** debe ser un estado de la galería. Una galería puede estar activa y tener una selección confirmada. El esquema SQL, el dominio y la interfaz deben respetar esta separación.
+
+## 10. Alcance de experiencia actualizado
+
+La navegación y los flujos se rigen por [PHOTOGRAPHER-UX-SPEC.md](PHOTOGRAPHER-UX-SPEC.md). Los riesgos y controles se rigen por [SECURITY-REVIEW-2026.md](SECURITY-REVIEW-2026.md). La auditoría general está en [PROFESSIONAL-PRODUCT-AUDIT.md](PROFESSIONAL-PRODUCT-AUDIT.md).
