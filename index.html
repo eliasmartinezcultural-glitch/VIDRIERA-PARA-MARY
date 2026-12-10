@@ -25,8 +25,15 @@
 .previewresult{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#121a15;min-width:0}
 .previewresult img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0c120e}
 .previewresult div{padding:10px}.previewresult b{display:block;font-size:10px;overflow-wrap:anywhere}.previewresult small{display:block;color:var(--muted);font-size:9px;margin:5px 0 9px}
+.backupbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 15px;margin:-10px 0 18px}
+.backupbar b{display:block;font-size:12px}.backupbar span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.backupactions{display:flex;gap:8px;flex-wrap:wrap}
+.importlabel{position:relative;overflow:hidden}.importlabel input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.cardactions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.cardactions button{border:1px solid var(--line);background:#202b25;color:var(--text);border-radius:8px;padding:7px 9px;font-size:10px}
+.cardactions button:hover{border-color:var(--mint2)}.cardactions .danger{color:#e3a096}
+.state.closed{background:#55452b;color:#f0d8a7}.state.archived{background:#343a36;color:#c1cbc3}
 .uploadwarning{border:1px solid #62563c;background:#28251d;border-radius:10px;padding:12px 14px;color:#d8cba8;font-size:10px;line-height:1.7;margin-top:14px}
-@media(max-width:700px){.previewresults{grid-template-columns:repeat(2,minmax(0,1fr))}.uploadpanel{padding:14px}}
+@media(max-width:700px){.previewresults{grid-template-columns:repeat(2,minmax(0,1fr))}.uploadpanel{padding:14px}.backupbar{align-items:stretch;flex-direction:column}.backupactions .btn{flex:1;text-align:center}}
 
 </style>
 </head>
@@ -46,7 +53,8 @@
    <div class="stat"><label>Fotos de muestra</label><strong id="photoTotal">12</strong><span>Imágenes ilustrativas por galería</span></div>
    <div class="stat"><label>Selecciones confirmadas</label><strong id="confirmedTotal">01</strong><span>Guardadas en esta demostración</span></div>
   </div>
-  <div class="sectionhead"><div><h2>Tus espacios de selección</h2><p>Una galería independiente para cada sesión.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar sesión o cliente…" aria-label="Buscar galerías"><select class="filter" id="filter" aria-label="Filtrar galerías"><option value="all">Todas</option><option value="open">Abiertas</option><option value="confirmed">Confirmadas</option></select></div></div>
+  <div class="sectionhead"><div><h2>Tus espacios de selección</h2><p>Una galería independiente para cada sesión.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar sesión o cliente…" aria-label="Buscar galerías"><select class="filter" id="filter" aria-label="Filtrar galerías"><option value="all">Todas</option><option value="open">Abiertas</option><option value="confirmed">Confirmadas</option><option value="closed">Cerradas</option><option value="archived">Archivadas</option></select></div></div>
+  <div class="backupbar"><div><b>Respaldo de trabajo</b><span>Guardá o recuperá los datos de este navegador. No incluye fotos.</span></div><div class="backupactions"><button class="btn ghost" id="exportBackup" type="button">Exportar respaldo</button><label class="btn ghost importlabel">Importar respaldo<input id="importBackup" type="file" accept="application/json,.json"></label></div></div>
   <div class="gallerygrid" id="galleryList" aria-live="polite"></div>
  </section>
 
@@ -144,18 +152,55 @@ function switchTab(name){
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchTab(t.dataset.tab)));
 function renderDashboard(){
  const q=$("search").value.trim().toLocaleLowerCase("es"),filter=$("filter").value;
- const list=galleries.filter(g=>(g.name+" "+g.client).toLocaleLowerCase("es").includes(q)&&(filter==="all"||(filter==="confirmed"?g.confirmed:!g.confirmed)));
- $("total").textContent=String(galleries.length).padStart(2,"0");
+ const statusOf=g=>g.status|| (g.confirmed?"confirmed":"draft");
+ const list=galleries.filter(g=>(g.name+" "+g.client).toLocaleLowerCase("es").includes(q)&&(filter==="all"||(filter==="open"?["draft","confirmed"].includes(statusOf(g)):statusOf(g)===filter)));
+ const active=galleries.filter(g=>statusOf(g)!=="archived");
+ $("total").textContent=String(active.length).padStart(2,"0");
  $("photoTotal").textContent=String(photos.length);
- $("confirmedTotal").textContent=String(galleries.filter(g=>g.confirmed).length).padStart(2,"0");
+ $("confirmedTotal").textContent=String(galleries.filter(g=>statusOf(g)==="confirmed").length).padStart(2,"0");
  const host=$("galleryList");
  if(!list.length){host.innerHTML='<div class="empty">No encontramos galerías con ese criterio.<br>Probá otra búsqueda o creá una nueva sesión.</div>';return;}
  host.innerHTML=list.map(g=>{
- const idx=galleries.indexOf(g),pct=galleryProgress(g);
- return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state">'+(g.confirmed?"✓ CONFIRMADA":"● ABIERTA")+'</span><span class="covertag">GALERÍA DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' imágenes de muestra</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" · máximo "+g.limit:" · sin límite")+'</span><button class="linkbtn" data-open="'+safeText(g.id)+'">Abrir →</button></div></div></article>';
+ const idx=galleries.indexOf(g),pct=galleryProgress(g),status=statusOf(g);
+ const label=status==="archived"?"ARCHIVADA":status==="closed"?"CERRADA":status==="confirmed"?"CONFIRMADA":"ABIERTA";
+ const stateClass=status==="archived"?"archived":status==="closed"?"closed":"";
+ const toggleLabel=status==="closed"||status==="archived"?"Reabrir":"Cerrar";
+ return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state '+stateClass+'">'+label+'</span><span class="covertag">GALERÍA DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' imágenes ilustrativas</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" · máximo "+g.limit:" · sin límite")+'</span><button class="linkbtn" data-open="'+safeText(g.id)+'">Ver →</button></div><div class="cardactions"><button data-action="duplicate" data-id="'+safeText(g.id)+'">Duplicar</button><button data-action="toggle" data-id="'+safeText(g.id)+'">'+toggleLabel+'</button>'+(status!=="archived"?'<button class="danger" data-action="archive" data-id="'+safeText(g.id)+'">Archivar</button>':'<button data-action="restore" data-id="'+safeText(g.id)+'">Restaurar</button>')+'</div></div></article>';
  }).join("");
  host.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{activeId=b.dataset.open;switchTab("client");}));
+ host.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>manageGallery(b.dataset.id,b.dataset.action)));
 }
+function manageGallery(id, action){
+ const gallery=galleries.find(g=>g.id===id);if(!gallery)return;
+ try{
+  if(action==="duplicate"){galleries.unshift(duplicateGallery(gallery));toast("Copia creada en este dispositivo.");}
+  else if(action==="archive"){if(!confirm("¿Archivar esta galería? Podés restaurarla después."))return;galleries=galleries.map(g=>g.id===id?transitionGallery(g,"archived"):g);if(activeId===id)activeId=galleries.find(g=>g.status!=="archived")?.id||galleries[0]?.id||null;toast("Galería archivada.");}
+  else if(action==="restore"){galleries=galleries.map(g=>g.id===id?transitionGallery(g,"draft"):g);toast("Galería restaurada como borrador.");}
+  else if(action==="toggle"){
+   const status=gallery.status||(gallery.confirmed?"confirmed":"draft");
+   galleries=galleries.map(g=>g.id===id?transitionGallery(g,["closed","archived"].includes(status)?"draft":"closed"):g);
+   toast(["closed","archived"].includes(status)?"Galería reabierta.":"Galería cerrada.");
+  }
+  saveData();renderDashboard();renderClient();
+ }catch(error){toast(error.message);}
+}
+$("exportBackup").addEventListener("click",()=>{
+ try{
+  const blob=new Blob([JSON.stringify(buildBackup(galleries),null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="vidriera-respaldo-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);
+  toast("Respaldo descargado. Guardalo en un lugar seguro.");
+ }catch(error){toast(error.message);}
+});
+$("importBackup").addEventListener("change",async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>5*1024*1024)throw new Error("El respaldo supera el máximo de 5 MB.");
+  const restored=parseBackup(await file.text());
+  if(!confirm("Se reemplazarán las galerías guardadas en este navegador por las "+restored.length+" del respaldo. ¿Continuar?"))return;
+  galleries=restored;activeId=galleries[0]?.id||null;saveData();renderDashboard();renderClient();toast("Respaldo restaurado correctamente.");
+ }catch(error){toast(error.message);}
+ finally{event.target.value="";}
+});
 function renderClient(){
  const g=activeGallery();if(!g){$("clientGalleryTitle").textContent="Todavía no hay galerías";$("photoGrid").innerHTML="";return;}
  $("clientGalleryTitle").textContent=g.name;
