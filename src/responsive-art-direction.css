@@ -285,3 +285,50 @@ body {
 @media (forced-colors: active) {
   .tab.active, .photo.selected, .btn.primary { outline: 2px solid ButtonText; }
 }
+
+
+/* Simplified journeys — photographer first, client distraction-free. */
+.simple-note {
+  margin: 18px 0 24px; padding: 13px 16px;
+  border: 1px solid #d9e0d3; border-radius: 12px;
+  background: #eef2e9; color: #626c5e;
+  font-size: 12px; line-height: 1.6;
+}
+.simple-note b { color: #315e4b; }
+.gfoot { align-items: center; }
+.gfoot .btn { min-height: 40px; padding: 9px 14px; }
+.more-actions { margin-top: 10px; color: #6d7168; font-size: 11px; }
+.more-actions summary { width: fit-content; cursor: pointer; padding: 7px 2px; }
+.more-actions summary:focus-visible { outline: 2px solid #315e4b; outline-offset: 3px; border-radius: 4px; }
+.more-actions[open] summary { margin-bottom: 4px; }
+.client-instruction {
+  margin: 4px 0 12px; padding: 12px 15px;
+  border-radius: 11px; background: #eef2e9; color: #315e4b;
+  font-size: 13px; line-height: 1.5; font-weight: 600;
+}
+.client-mode .wrap { max-width: 1500px; }
+.client-mode .top { margin-bottom: 8px; }
+.client-mode #dashboard > .hero,
+.client-mode #dashboard > .tabs,
+.client-mode #galleries,
+.client-mode #prepare,
+.client-mode #how { display: none !important; }
+.client-mode #client { display: block; }
+.client-mode .clienttop { padding-top: 24px; }
+.client-mode .clientfooter { position: sticky; bottom: 0; z-index: 4; background: rgba(248,246,241,.96); backdrop-filter: blur(12px); }
+.client-mode .footer { margin-top: 12px; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid #315e4b; outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .client-mode .top { height: 62px; }
+  .client-mode .clienttop { padding-top: 18px; }
+  .client-mode .clientactions { align-items: center; gap: 8px; }
+  .client-mode .counter { flex: 1; text-align: center; }
+  .client-mode .clientactions .btn { flex: 1; }
+  .client-mode .clientfooter { padding: 14px 0 max(14px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .client-mode .clientactions { flex-direction: column; align-items: stretch; }
+  .client-mode .clientactions .btn { width: 100%; }
+}
