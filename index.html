@@ -153,12 +153,12 @@ function switchTab(name){
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchTab(t.dataset.tab)));
 function renderDashboard(){
  const q=$("search").value.trim().toLocaleLowerCase("es"),filter=$("filter").value;
- const statusOf=g=>g.status|| (g.confirmed?"confirmed":"draft");
- const list=galleries.filter(g=>(g.name+" "+g.client).toLocaleLowerCase("es").includes(q)&&(filter==="all"||(filter==="open"?["draft","confirmed"].includes(statusOf(g)):statusOf(g)===filter)));
+ const statusOf=g=>g.status||"draft"; const selectionStatusOf=g=>g.selectionStatus||(g.confirmed?"confirmed":"draft");
+ const list=galleries.filter(g=>(g.name+" "+g.client).toLocaleLowerCase("es").includes(q)&&(filter==="all"||(filter==="open"?["draft","active"].includes(statusOf(g)):filter==="confirmed"?selectionStatusOf(g)==="confirmed":statusOf(g)===filter)));
  const active=galleries.filter(g=>statusOf(g)!=="archived");
  $("total").textContent=String(active.length).padStart(2,"0");
  $("photoTotal").textContent=String(photos.length);
- $("confirmedTotal").textContent=String(galleries.filter(g=>statusOf(g)==="confirmed").length).padStart(2,"0");
+ $("confirmedTotal").textContent=String(galleries.filter(g=>selectionStatusOf(g)==="confirmed").length).padStart(2,"0");
  const host=$("galleryList");
  if(!list.length){host.innerHTML='<div class="empty">No encontramos galerías con ese criterio.<br>Probá otra búsqueda o creá una nueva sesión.</div>';return;}
  host.innerHTML=list.map(g=>{
@@ -178,7 +178,7 @@ function manageGallery(id, action){
   else if(action==="archive"){if(!confirm("¿Archivar esta galería? Podés restaurarla después."))return;galleries=galleries.map(g=>g.id===id?transitionGallery(g,"archived"):g);if(activeId===id)activeId=galleries.find(g=>g.status!=="archived")?.id||galleries[0]?.id||null;toast("Galería archivada.");}
   else if(action==="restore"){galleries=galleries.map(g=>g.id===id?transitionGallery(g,"draft"):g);toast("Galería restaurada como borrador.");}
   else if(action==="toggle"){
-   const status=gallery.status||(gallery.confirmed?"confirmed":"draft");
+   const status=gallery.status||"draft";
    galleries=galleries.map(g=>g.id===id?transitionGallery(g,["closed","archived"].includes(status)?"draft":"closed"):g);
    toast(["closed","archived"].includes(status)?"Galería reabierta.":"Galería cerrada.");
   }
@@ -205,7 +205,7 @@ $("importBackup").addEventListener("change",async event=>{
 function renderClient(){
  const g=activeGallery();if(!g){$("clientGalleryTitle").textContent="Todavía no hay galerías";$("photoGrid").innerHTML="";return;}
  $("clientGalleryTitle").textContent=g.name;
- const clientStatus=g.status||(g.confirmed?"confirmed":"draft");
+ const clientStatus=g.status||"draft";
  const locked=["closed","archived"].includes(clientStatus);
  $("clientNotice").innerHTML=locked?"<b>Esta galería está "+(clientStatus==="archived"?"archivada":"cerrada")+".</b> No se pueden modificar selecciones.":"<b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.";
  $("clearSelection").disabled=locked;
@@ -227,7 +227,7 @@ function togglePhoto(id){
  galleries=galleries.map(item=>item.id===g.id?result.gallery:item);
  saveData();renderClient();renderDashboard();
 }
-$("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;if(!g.selected.length){toast("La selección ya está vacía.");return;}const updated={...g,selected:[],confirmed:false,status:"draft",confirmedAt:null,updatedAt:new Date().toISOString(),updated:"Selección limpiada en esta demostración"};galleries=galleries.map(item=>item.id===g.id?updated:item);saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
+$("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;if(!g.selected.length){toast("La selección ya está vacía.");return;}const updated={...g,selected:[],confirmed:false,selectionStatus:"draft",confirmedAt:null,updatedAt:new Date().toISOString(),updated:"Selección limpiada en esta demostración"};galleries=galleries.map(item=>item.id===g.id?updated:item);saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
 $("submitSelection").addEventListener("click",()=>{
  const g=activeGallery();if(!g)return;if(!g.selected.length){toast("Elegí al menos una fotografía antes de confirmar.");return;}
  try{const confirmed=confirmGallerySelection(g);galleries=galleries.map(item=>item.id===g.id?confirmed:item);saveData();renderClient();renderDashboard();toast("Selección confirmada en este dispositivo.");}catch(error){toast(error.message);}
