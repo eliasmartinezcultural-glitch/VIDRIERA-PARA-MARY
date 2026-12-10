@@ -76,3 +76,13 @@ Se completó una auditoría del producto, una especificación de experiencia par
 - [Revisión de seguridad y privacidad 2026](docs/SECURITY-REVIEW-2026.md)
 
 **Dirección de producto:** VIDRIERA será una herramienta enfocada en preparar, mostrar, seleccionar, confirmar y exportar selecciones fotográficas. No se ampliará a tienda, pagos, CRM ni entrega de originales en el MVP.
+
+
+## Diseño editorial multidispositivo
+
+Se incorporó una primera dirección de arte cálida y fotográfica, con adaptación para escritorio, tablet y móvil. La capa visual está separada en `src/responsive-art-direction.css` para facilitar su mantenimiento.
+
+- [Dirección de arte y especificación responsive](docs/RESPONSIVE-ART-DIRECTION.md)
+- [Hoja de estilos responsive](src/responsive-art-direction.css)
+
+Esta actualización está integrada en el prototipo. Falta la validación visual manual en dispositivos físicos y pruebas de rendimiento.
