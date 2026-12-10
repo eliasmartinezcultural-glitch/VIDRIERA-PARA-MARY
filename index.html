@@ -154,9 +154,7 @@ function renderDashboard(){
  const statusOf=g=>g.status||"draft"; const selectionStatusOf=g=>g.selectionStatus||(g.confirmed?"confirmed":"draft");
  const list=galleries.filter(g=>(g.name+" "+g.client).toLocaleLowerCase("es").includes(q)&&(filter==="all"||(filter==="open"?["draft","active"].includes(statusOf(g)):filter==="confirmed"?selectionStatusOf(g)==="confirmed":statusOf(g)===filter)));
  const active=galleries.filter(g=>statusOf(g)!=="archived");
- $("total").textContent=String(active.length).padStart(2,"0");
- $("photoTotal").textContent=String(photos.length);
- $("confirmedTotal").textContent=String(galleries.filter(g=>selectionStatusOf(g)==="confirmed").length).padStart(2,"0");
+ // Los indicadores globales se retiraron para reducir ruido visual.
  const host=$("galleryList");
  if(!list.length){host.innerHTML='<div class="empty">No encontramos galerías con ese criterio.<br>Probá otra búsqueda o creá una nueva sesión.</div>';return;}
  host.innerHTML=list.map(g=>{
