@@ -77,7 +77,7 @@
  </section>
  <section id="client" class="view">
   <div class="clienttop"><div><div class="eyebrow">Experiencia del cliente · Modo de muestra</div><div class="clientname" id="clientGalleryTitle">Retratos · Colección de otoño</div><div class="clientdesc" id="clientMeta">Una selección preparada para vos.</div></div><div class="clientactions"><span class="counter" id="counter" aria-live="polite">0 / 12 elegidas</span><button class="btn ghost" id="clearSelection">Limpiar</button></div></div>
-  <div class="notice"><b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.</div>
+  <div class="notice" id="clientNotice"><b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.</div>
   <div class="photo-grid" id="photoGrid"></div>
   <div class="clientfooter"><p id="clientFootnote">Al confirmar, se registra una lista de imágenes elegidas. En esta demostración, los datos se guardan únicamente en este navegador. No se envían al fotógrafo.</p><button class="btn primary" id="submitSelection">Confirmar selección →</button></div>
  </section>
@@ -113,6 +113,7 @@
 <script type="module">
 import { createWatermarkedPreview } from "./src/preview-pipeline.js";
 import { createGalleryRecord, toggleSelection, confirmGallerySelection, galleryProgress } from "./src/gallery-domain.js";
+import { transitionGallery, duplicateGallery, buildBackup, parseBackup } from "./src/gallery-management.js";
 "use strict";
 const STORE="vidriera-demo-v2";
 const photos=[
@@ -204,6 +205,11 @@ $("importBackup").addEventListener("change",async event=>{
 function renderClient(){
  const g=activeGallery();if(!g){$("clientGalleryTitle").textContent="Todavía no hay galerías";$("photoGrid").innerHTML="";return;}
  $("clientGalleryTitle").textContent=g.name;
+ const clientStatus=g.status||(g.confirmed?"confirmed":"draft");
+ const locked=["closed","archived"].includes(clientStatus);
+ $("clientNotice").innerHTML=locked?"<b>Esta galería está "+(clientStatus==="archived"?"archivada":"cerrada")+".</b> No se pueden modificar selecciones.":"<b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.";
+ $("clearSelection").disabled=locked;
+ $("submitSelection").disabled=locked;
  $("clientMeta").textContent="Para "+g.client+" · "+(g.confirmed?"Selección confirmada en esta demostración":"Elegí tus favoritas y confirmá al terminar.");
  $("counter").textContent=g.selected.length+" / "+(g.limit||"∞")+" elegidas";
  $("clientFootnote").textContent=g.confirmed?"Esta galería ya tiene una selección confirmada en la demostración. Podés modificarla y volver a confirmar; en un sistema real, los cambios quedarían versionados.":"La confirmación se guarda solamente en este navegador. No se envía al fotógrafo ni genera una orden de trabajo.";
@@ -212,7 +218,7 @@ function renderClient(){
  const chosen=g.selected.includes(id);
  return '<button type="button" class="photo '+(chosen?"selected":"")+'" data-photo="'+id+'" aria-pressed="'+chosen+'" aria-label="'+(chosen?"Quitar ":"Elegir ")+'fotografía '+id+'"><img src="'+src+'" alt="Previsualización de muestra '+id+'" loading="lazy"><span class="watermark" aria-hidden="true">VIDRIERA · MUESTRA</span><span class="heart" aria-hidden="true">'+(chosen?"♥":"♡")+'</span><span class="photono">'+id+'</span></button>';
  }).join("");
- $("photoGrid").querySelectorAll("[data-photo]").forEach(b=>b.addEventListener("click",()=>togglePhoto(b.dataset.photo)));
+ $("photoGrid").querySelectorAll("[data-photo]").forEach(b=>{b.disabled=locked;b.addEventListener("click",()=>togglePhoto(b.dataset.photo));});
 }
 function togglePhoto(id){
  const g=activeGallery();if(!g)return;
