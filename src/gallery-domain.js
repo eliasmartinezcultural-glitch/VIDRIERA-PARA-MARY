@@ -1,6 +1,6 @@
 /**
- * VIDRIERA — reglas de negocio del dominio de galerías.
- * Funciones puras: no acceden al DOM, red ni almacenamiento.
+ * VIDRIERA — reglas puras del dominio de galerías y selecciones.
+ * No accede al DOM, red ni almacenamiento.
  */
 "use strict";
 
@@ -25,6 +25,7 @@ export function createGalleryRecord(input, now = new Date()) {
     ...clean,
     selected: [],
     confirmed: false,
+    selectionStatus: "draft",
     status: "draft",
     createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
@@ -48,7 +49,15 @@ export function toggleSelection(gallery, photoId) {
   }
   return {
     ok: true,
-    gallery: { ...gallery, selected, confirmed: false, status: "draft", updatedAt: new Date().toISOString(), updated: "Modificada en esta demostración" }
+    gallery: {
+      ...gallery,
+      selected,
+      confirmed: false,
+      selectionStatus: "draft",
+      confirmedAt: null,
+      updatedAt: new Date().toISOString(),
+      updated: "Modificada en esta demostración"
+    }
   };
 }
 
@@ -60,15 +69,25 @@ export function confirmGallerySelection(gallery) {
   if (!Array.isArray(gallery.selected) || gallery.selected.length === 0) {
     throw new Error("Elegí al menos una fotografía antes de confirmar.");
   }
+  if (new Set(gallery.selected).size !== gallery.selected.length) {
+    throw new Error("La selección contiene fotografías repetidas.");
+  }
   if (gallery.limit > 0 && gallery.selected.length > gallery.limit) {
     throw new Error("La selección supera el límite permitido.");
   }
   const now = new Date().toISOString();
-  return { ...gallery, confirmed: true, status: "confirmed", confirmedAt: now, updatedAt: now, updated: "Confirmada en esta demostración" };
+  return {
+    ...gallery,
+    confirmed: true,
+    selectionStatus: "confirmed",
+    confirmedAt: now,
+    updatedAt: now,
+    updated: "Selección confirmada en esta demostración"
+  };
 }
 
 export function galleryProgress(gallery) {
   const count = Array.isArray(gallery?.selected) ? gallery.selected.length : 0;
-  if (!gallery?.limit) return Math.min(100, count / 12 * 100);
+  if (!gallery?.limit) return 0;
   return Math.min(100, count / gallery.limit * 100);
 }
