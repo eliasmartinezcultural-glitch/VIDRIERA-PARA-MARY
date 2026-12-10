@@ -48,7 +48,7 @@ test("selecciones duplicadas son rechazadas", () => {
   assert.throws(() => confirmGallerySelection({id:"g1",limit:0,selected:["p1","p1"],status:"draft"}));
 });
 
-test("no permite seleccionar en galerías cerradas", () => {
+test("no permite seleccionar en galerías cerradas y no inventa progreso sin límite", () => {
   const result = toggleSelection({id:"g1",limit:0,selected:[],status:"closed"},"p1");
   assert.equal(result.ok,false);
   assert.equal(galleryProgress({limit:0,selected:["p1","p2"]}),0);
