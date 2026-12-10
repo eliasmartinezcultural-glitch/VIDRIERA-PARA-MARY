@@ -79,3 +79,17 @@
 VIDRIERA resuelve: **subir → mostrar → elegir → confirmar → recibir selección**.
 
 No sumar pagos, tienda, impresión, CRM, contratos, edición ni entrega de originales hasta que el flujo principal esté probado y sea útil.
+
+
+## Fase 0.5 — Revisión profesional de producto y experiencia
+- [x] Auditar el prototipo, reglas, modelo de datos, pipeline y seguridad prevista.
+- [x] Definir alcance competitivo centrado en proofing fotográfico.
+- [x] Especificar la experiencia simplificada del fotógrafo.
+- [x] Especificar la experiencia simplificada del cliente.
+- [x] Documentar requisitos de privacidad, retención y seguridad.
+- [ ] Unificar estados del dominio, frontend y base de datos.
+- [ ] Rediseñar el panel y la galería cliente según la especificación UX.
+- [ ] Validar tareas con Mary y otros fotógrafos antes de congelar el diseño.
+
+## Próxima prioridad técnica
+La siguiente implementación debe resolver primero el modelo de estados y la exportación útil de selecciones. Después se implementará la experiencia visual rediseñada. El backend real requiere un proyecto Supabase creado y autorizado por el propietario; no se debe simular como si estuviera conectado.
