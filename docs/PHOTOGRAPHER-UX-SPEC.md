@@ -170,3 +170,19 @@ Medir durante el piloto:
 - Cantidad de pasos manuales que reemplaza VIDRIERA.
 
 No inventar metas hasta observar una línea base real con Mary.
+
+
+## Simplificación aplicada al prototipo — diciembre de 2026
+
+La interfaz debe mostrar una tarea principal por pantalla y esconder las acciones poco frecuentes:
+
+- El fotógrafo entra en **Sesiones**, crea una sesión o abre una galería.
+- **Preparar fotos** queda como segundo destino; la ayuda es secundaria.
+- Las acciones de mantenimiento (duplicar, cerrar, archivar/restaurar) quedan bajo **Más opciones** en cada sesión.
+- La vista cliente se abre desde **Ver galería** y oculta la navegación del fotógrafo.
+- El cliente solo ve el nombre de la sesión, el contador, una instrucción corta, las fotos y el botón de confirmación.
+- Para quitar una foto, vuelve a tocarla; no necesita un botón adicional de limpiar.
+- Antes de confirmar, se muestra una confirmación explícita de cantidad.
+- La interfaz debe indicar con honestidad que el prototipo guarda los datos localmente y no envía selecciones a Mary.
+
+Esto es una simplificación de interfaz, no la finalización del backend ni de la publicación real de galerías. La versión de producción deberá conservar estos recorridos y conectar cada acción a operaciones seguras del servidor.
