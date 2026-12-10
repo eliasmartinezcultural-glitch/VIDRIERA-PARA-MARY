@@ -10,7 +10,7 @@ VIDRIERA es una herramienta en desarrollo para fotógrafos. Mary podrá subir fo
 
 **Estado: prototipo funcional local + reglas de dominio probables y testeables. Backend remoto todavía no desplegado.**
 
-La interfaz de demostración permite crear galerías locales, buscar, filtrar, elegir fotos de muestra, aplicar límites y confirmar una selección en el mismo navegador. Las reglas de negocio están separadas en `src/gallery-domain.js` y tienen pruebas automatizadas. También incorpora una herramienta local para preparar previews con marca de agua desde el panel, sin subir archivos.
+La interfaz de demostración permite crear galerías locales, buscar, filtrar, elegir fotos de muestra, aplicar límites y confirmar una selección en el mismo navegador. También permite cerrar, reabrir, archivar, restaurar y duplicar galerías, además de exportar/importar un respaldo local de sus datos. Las reglas de negocio están separadas en `src/gallery-domain.js` y tienen pruebas automatizadas. También incorpora una herramienta local para preparar previews con marca de agua desde el panel, sin subir archivos.
 
 **Todavía no permite subir fotos a un servidor ni compartir galerías reales.** La preparación de previews ocurre localmente en el navegador y no equivale a una carga segura. No tiene autenticación, backend, base de datos ni almacenamiento remoto. No usar con fotografías privadas de clientes.
 
@@ -26,7 +26,7 @@ Se propone Supabase para autenticación, base de datos, almacenamiento privado y
 - `docs/PRODUCT-SPEC.md` — alcance y reglas del producto.
 - `docs/ROADMAP.md` — fases de desarrollo.
 - `docs/PILOT-VALIDATION.md` — entrevistas y validación con fotógrafos.
-- `docs/SECURITY-CHECKLIST.md` — controles antes de producción.\n- `docs/PRODUCT-STATE-MACHINE.md` — estados, reglas de negocio y límites del prototipo.\n- `tests/gallery-domain.test.js` — pruebas automatizadas de reglas de sesión y selección.\n- `package.json` — ejecutar `npm test`; no requiere dependencias externas.
+- `docs/SECURITY-CHECKLIST.md` — controles antes de producción.\n- `docs/PRODUCT-STATE-MACHINE.md` — estados, reglas de negocio y límites del prototipo.\n- `docs/GALLERY-MANAGEMENT.md` — cierre, archivo, duplicación y respaldos locales.\n- `tests/gallery-domain.test.js` — pruebas automatizadas de reglas de sesión y selección.\n- `package.json` — ejecutar `npm test`; no requiere dependencias externas.
 
 ## Protección de imágenes
 
@@ -65,4 +65,4 @@ Se incorporó un módulo inicial en `src/preview-pipeline.js` que genera una cop
 ## Prueba local desde el panel
 
 La pestaña **Preparar fotos** permite seleccionar hasta 20 archivos JPG, PNG o WebP y generar copias marcadas en el navegador. Los originales no se modifican ni se transmiten. Es una herramienta de preparación y validación visual, no un sistema de almacenamiento ni una galería compartida. La versión de servidor debe volver a validar y procesar las imágenes antes de hacerlas visibles a clientes.
-\n\n## Calidad del código\n\nLas reglas de negocio están separadas de la interfaz y se ejecutan en pruebas automáticas con Node.js. GitHub Actions ejecuta `npm test` ante cada cambio en `main` y en pull requests. Esto valida reglas locales, no sustituye pruebas de navegador ni auditorías de seguridad del backend.\n
+\n\n## Calidad del código\n\nLas reglas de negocio están separadas de la interfaz y se ejecutan en pruebas automáticas con Node.js. GitHub Actions ejecuta `npm test` ante cada cambio en `main` y en pull requests. Esto valida reglas locales, no sustituye pruebas de navegador ni auditorías de seguridad del backend.\n\n\nLa administración de galerías y los respaldos siguen siendo locales al navegador. No generan enlaces privados ni sincronizan información con clientes.\n
