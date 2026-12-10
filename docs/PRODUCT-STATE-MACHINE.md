@@ -1,67 +1,69 @@
 # Reglas de negocio y estados — VIDRIERA
 
-## Alcance de esta etapa
+## Principio estructural
 
-El módulo `src/gallery-domain.js` concentra reglas puras del producto. No conoce la interfaz, no accede a la red y no guarda datos. Esto permite probarlo y reutilizar sus reglas en el frontend y, al portar la lógica, en el backend.
+El ciclo de vida de una galería y el ciclo de una selección son conceptos distintos. La confirmación del cliente nunca debe cambiar el estado operativo de la galería.
 
-## Flujo de una galería
+## Estado de galería
 
-```text
-BORRADOR
-  ├─ fotógrafo prepara la sesión
-  ├─ cliente selecciona / modifica
-  └─ cliente confirma con al menos una foto
-       ↓
-CONFIRMADA
-  └─ una modificación invalida la confirmación
-       ↓
-BORRADOR
-```
+- `draft`: privada y en preparación.
+- `active`: publicada.
+- `closed`: cerrada por el fotógrafo.
+- `archived`: archivada y fuera de la operación habitual.
 
-Los estados `closed` y `archived` son estados terminales para la selección en esta etapa. El cierre/revocación real debe ser una operación del servidor, no un valor local editable.
+Transiciones locales permitidas:
+- draft → active, closed, archived
+- active → closed, archived
+- closed → draft, active, archived
+- archived → draft
 
-## Reglas implementadas
+El servidor deberá aplicar las mismas reglas y verificar que el fotógrafo sea propietario.
 
-- Nombre de sesión obligatorio, máximo 100 caracteres.
-- Identificación del cliente obligatoria, máximo 100 caracteres.
+## Estado de selección
+
+- `draft`: selección editable.
+- `confirmed`: selección confirmada por el cliente y versionada en producción.
+
+Una galería activa puede tener una selección en borrador o confirmada. Si el cliente modifica una selección confirmada en el prototipo, el estado de selección vuelve a borrador. En producción, la confirmación anterior debe conservarse como una versión histórica y el fotógrafo debe poder reabrir el proceso.
+
+## Estado de fotografía (producción)
+
+- `queued`: en cola.
+- `uploading`: en transferencia.
+- `processing`: validación y generación de previews.
+- `ready`: lista para publicar.
+- `failed`: requiere reintento o eliminación.
+
+## Reglas implementadas en el prototipo
+
+- Nombre y cliente obligatorios con límite de longitud.
 - Límite entero entre 0 y 500; cero significa sin límite.
 - Una foto no puede agregarse si ya se alcanzó el máximo.
 - Una foto ya seleccionada se puede quitar.
-- No se confirma una selección vacía.
-- No se confirma una galería cerrada o archivada.
-- Cualquier cambio de favoritos vuelve la galería a borrador.
-- El progreso se calcula sin superar el 100%.
+- No se confirma una selección vacía, duplicada o superior al límite.
+- No se puede seleccionar en una galería cerrada o archivada.
+- Confirmar una selección no cambia el estado de la galería.
+- Modificar favoritas invalida la confirmación local y vuelve la selección a borrador.
+- El progreso se calcula solo cuando hay un límite definido; sin límite no se inventa un porcentaje.
+
+## Compatibilidad de datos locales
+
+El prototipo anterior usaba `confirmed` como estado de galería. La nueva lógica migra esos registros locales a:
+- galería en `draft` si el estado antiguo era `confirmed`;
+- selección en `confirmed` si el registro tenía confirmación.
+
+Los respaldos importados realizan la misma normalización. Esto mantiene los datos de demostración y alinea el modelo con `docs/DATABASE.sql`.
+
+## Límite de seguridad
+
+Estas reglas todavía corren en el navegador y los datos de demostración se guardan localmente. No son controles de seguridad ni sincronización entre dispositivos. En producción, cada regla debe validarse en servidor y, cuando corresponda, dentro de transacciones de base de datos.
 
 ## Pruebas
 
-El proyecto no necesita dependencias externas para ejecutar pruebas:
+Ejecutar:
 
 ```bash
 npm test
 ```
 
-Casos cubiertos en `tests/gallery-domain.test.js`: validación de entradas, creación de sesión, límite de selección, desmarcado, confirmación, progreso y bloqueo de galerías cerradas.
-
-## Qué no significa
-
-Estas reglas todavía corren en el navegador y los datos de demostración siguen guardándose localmente. Un usuario puede modificar el JavaScript o los datos locales. Por eso **no son controles de seguridad ni sincronización entre dispositivos**.
-
-En producción, cada regla debe repetirse y validarse en el servidor:
-- comprobar propietario de la galería;
-- comprobar que cada foto pertenece a esa galería;
-- imponer el límite en la base de datos/función;
-- confirmar la selección en una transacción;
-- versionar cada confirmación;
-- registrar fecha y acceso;
-- respetar vencimiento y revocación del token.
-
-## Próxima secuencia técnica
-
-1. Persistencia real en Supabase y autenticación privada de Mary.
-2. Creación/edición/cierre de galerías desde el panel.
-3. Carga de originales a bucket privado y procesamiento de previews en servidor.
-4. Enlace de cliente con token aleatorio, hash, vencimiento y revocación.
-5. Galería cliente con selección sincronizada y confirmación versionada.
-6. Pruebas de aislamiento entre cuentas y acceso revocado.
-
-No habilitar fotografías reales de clientes hasta completar las pruebas de seguridad.
+Las pruebas cubren validación de entradas, límite, selección, confirmación, edición posterior, estados de galería, migración de respaldos y transiciones inválidas.
