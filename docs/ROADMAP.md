@@ -93,3 +93,13 @@ No sumar pagos, tienda, impresión, CRM, contratos, edición ni entrega de origi
 
 ## Próxima prioridad técnica
 La siguiente implementación debe resolver primero el modelo de estados y la exportación útil de selecciones. Después se implementará la experiencia visual rediseñada. El backend real requiere un proyecto Supabase creado y autorizado por el propietario; no se debe simular como si estuviera conectado.
+
+
+## Fase 0.6 — Dirección de arte multidispositivo
+- [x] Definir estética editorial fotográfica cálida y accesible.
+- [x] Separar la nueva capa visual en una hoja de estilos mantenible.
+- [x] Ajustar grillas, navegación, formularios y controles para móvil/tablet/escritorio.
+- [x] Incorporar movimiento reducido y foco visible.
+- [ ] Validar visualmente en dispositivos físicos y navegadores reales.
+- [ ] Medir rendimiento y accesibilidad automatizada.
+- [ ] Ajustar a partir de pruebas con fotógrafos y clientes.
