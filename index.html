@@ -46,15 +46,11 @@
 </header>
 <main>
 <section id="dashboard">
- <div class="hero"><div><div class="eyebrow">Estudio fotográfico · Espacio de trabajo</div><h1>Tu trabajo merece<br>una buena <em>vidriera.</em></h1><p>Presentá tus fotografías, facilitá la elección de tus clientes y recibí una selección ordenada. Vos conservás el control de los originales, el cobro y la entrega final.</p></div><button class="btn primary" id="newGallery">＋ Crear galería</button></div>
- <nav class="tabs" aria-label="Secciones principales"><button class="tab active" data-tab="galleries" aria-selected="true">Mis galerías</button><button class="tab" data-tab="prepare" aria-selected="false">Preparar fotos</button><button class="tab" data-tab="client" aria-selected="false">Vista del cliente</button><button class="tab" data-tab="how" aria-selected="false">Cómo funciona</button></nav>
+ <div class="hero"><div><div class="eyebrow">Tu espacio de trabajo</div><h1>Fotografías listas.<br><em>Elecciones simples.</em></h1><p>Creá una sesión, prepará las imágenes y compartí la galería. Tu cliente solo tendrá que elegir sus favoritas.</p></div><button class="btn primary" id="newGallery">＋ Nueva sesión</button></div>
+ <nav class="tabs" aria-label="Secciones principales"><button class="tab active" data-tab="galleries" aria-selected="true">Sesiones</button><button class="tab" data-tab="prepare" aria-selected="false">Preparar fotos</button><button class="tab" data-tab="how" aria-selected="false">Ayuda</button></nav>
  <section id="galleries" class="view active">
-  <div class="stats">
-   <div class="stat"><label>Galerías en este dispositivo</label><strong id="total">03</strong><span>Datos de demostración</span></div>
-   <div class="stat"><label>Fotos de muestra</label><strong id="photoTotal">12</strong><span>Imágenes ilustrativas por galería</span></div>
-   <div class="stat"><label>Selecciones confirmadas</label><strong id="confirmedTotal">01</strong><span>Guardadas en esta demostración</span></div>
-  </div>
-  <div class="sectionhead"><div><h2>Tus espacios de selección</h2><p>Una galería independiente para cada sesión.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar sesión o cliente…" aria-label="Buscar galerías"><select class="filter" id="filter" aria-label="Filtrar galerías"><option value="all">Todas</option><option value="open">Abiertas</option><option value="confirmed">Confirmadas</option><option value="closed">Cerradas</option><option value="archived">Archivadas</option></select></div></div>
+  <div class="simple-note"><b>Prototipo de demostración.</b> Las sesiones y selecciones se guardan en este navegador. Todavía no se comparten con clientes.</div>
+  <div class="sectionhead"><div><h2>Tus sesiones</h2><p>Cada sesión tiene su propia galería.</p></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar sesión o cliente…" aria-label="Buscar galerías"><select class="filter" id="filter" aria-label="Filtrar galerías"><option value="all">Todas</option><option value="open">Abiertas</option><option value="confirmed">Confirmadas</option><option value="closed">Cerradas</option><option value="archived">Archivadas</option></select></div></div>
   <div class="backupbar"><div><b>Respaldo de trabajo</b><span>Guardá o recuperá los datos de este navegador. No incluye fotos.</span></div><div class="backupactions"><button class="btn ghost" id="exportBackup" type="button">Exportar respaldo</button><label class="btn ghost importlabel">Importar respaldo<input id="importBackup" type="file" accept="application/json,.json"></label></div></div>
   <div class="gallerygrid" id="galleryList" aria-live="polite"></div>
  </section>
@@ -77,10 +73,10 @@
   </div>
  </section>
  <section id="client" class="view">
-  <div class="clienttop"><div><div class="eyebrow">Experiencia del cliente · Modo de muestra</div><div class="clientname" id="clientGalleryTitle">Retratos · Colección de otoño</div><div class="clientdesc" id="clientMeta">Una selección preparada para vos.</div></div><div class="clientactions"><span class="counter" id="counter" aria-live="polite">0 / 12 elegidas</span><button class="btn ghost" id="clearSelection">Limpiar</button></div></div>
-  <div class="notice" id="clientNotice"><b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.</div>
+  <div class="clienttop"><div><div class="eyebrow">Galería para elegir</div><div class="clientname" id="clientGalleryTitle">Retratos · Colección de otoño</div><div class="clientdesc" id="clientMeta">Elegí tus favoritas y confirmá al terminar.</div></div><div class="clientactions"><span class="counter" id="counter" aria-live="polite">0 de 12 elegidas</span><button class="btn ghost" id="backToSessions">← Volver a sesiones</button></div></div>
+  <div class="client-instruction" id="clientNotice">Tocá una foto para elegirla. Volvé a tocarla para quitarla.</div>
   <div class="photo-grid" id="photoGrid"></div>
-  <div class="clientfooter"><p id="clientFootnote">Al confirmar, se registra una lista de imágenes elegidas. En esta demostración, los datos se guardan únicamente en este navegador. No se envían al fotógrafo.</p><button class="btn primary" id="submitSelection">Confirmar selección →</button></div>
+  <div class="clientfooter"><p id="clientFootnote">Tu selección queda guardada en este navegador de demostración. No se envía al fotógrafo.</p><button class="btn primary" id="submitSelection">Confirmar mis fotos</button></div>
  </section>
  <section id="how" class="view">
   <div class="sectionhead"><div><h2>Un flujo simple, de principio a fin.</h2><p>VIDRIERA resuelve solamente la etapa previa a la entrega.</p></div></div>
@@ -100,7 +96,7 @@
  </section>
 </section>
 </main>
-<footer class="footer"><span><b>VIDRIERA</b> · Mirar. Elegir. Confirmar.</span><span>Concepto y desarrollo · Ocarina Producciones</span></footer>
+<footer class="footer"><span><b>VIDRIERA</b> · Mirar. Elegir. Confirmar.</span><span>Diseño, producto y desarrollo: <b>Elías Martínez</b> · Ocarina Producciones</span></footer>
 </div>
 <div class="modalback" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal"><h3 id="modalTitle">Crear una galería</h3><p>Completá los datos de la sesión. En esta versión se crea un espacio de demostración en este dispositivo; todavía no se cargan fotos ni se genera un enlace privado real.</p>
@@ -147,6 +143,7 @@ function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2600);}
 function activeGallery(){return galleries.find(g=>g.id===activeId)||galleries[0];}
 function switchTab(name){
+ document.body.classList.toggle("client-mode",name==="client");
  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle("active",on);t.setAttribute("aria-selected",String(on));});
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
  if(name==="client")renderClient();
@@ -167,7 +164,7 @@ function renderDashboard(){
  const label=status==="archived"?"ARCHIVADA":status==="closed"?"CERRADA":selectionStatus==="confirmed"?"SELECCIÓN RECIBIDA":status==="active"?"PUBLICADA":"BORRADOR";
  const stateClass=status==="archived"?"archived":status==="closed"?"closed":"";
  const toggleLabel=status==="closed"||status==="archived"?"Reabrir":"Cerrar";
- return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state '+stateClass+'">'+label+'</span><span class="covertag">GALERÍA DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' imágenes ilustrativas</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" · máximo "+g.limit:" · sin límite")+'</span><button class="linkbtn" data-open="'+safeText(g.id)+'">Ver →</button></div><div class="cardactions"><button data-action="duplicate" data-id="'+safeText(g.id)+'">Duplicar</button><button data-action="toggle" data-id="'+safeText(g.id)+'">'+toggleLabel+'</button>'+(status!=="archived"?'<button class="danger" data-action="archive" data-id="'+safeText(g.id)+'">Archivar</button>':'<button data-action="restore" data-id="'+safeText(g.id)+'">Restaurar</button>')+'</div></div></article>';
+ return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state '+stateClass+'">'+label+'</span><span class="covertag">SESIÓN DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' fotos de ejemplo</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" de "+g.limit:" · sin límite")+'</span><button class="btn primary" data-open="'+safeText(g.id)+'">Ver galería</button></div><details class="more-actions"><summary>Más opciones</summary><div class="cardactions"><button data-action="duplicate" data-id="'+safeText(g.id)+'">Duplicar</button><button data-action="toggle" data-id="'+safeText(g.id)+'">'+toggleLabel+'</button>'+(status!=="archived"?'<button class="danger" data-action="archive" data-id="'+safeText(g.id)+'">Archivar</button>':'<button data-action="restore" data-id="'+safeText(g.id)+'">Restaurar</button>')+'</div></details></div></article>';
  }).join("");
  host.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{activeId=b.dataset.open;switchTab("client");}));
  host.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>manageGallery(b.dataset.id,b.dataset.action)));
@@ -208,13 +205,12 @@ function renderClient(){
  $("clientGalleryTitle").textContent=g.name;
  const clientStatus=g.status||"draft";
  const locked=["closed","archived"].includes(clientStatus);
- $("clientNotice").innerHTML=locked?"<b>Esta galería está "+(clientStatus==="archived"?"archivada":"cerrada")+".</b> No se pueden modificar selecciones.":"<b>Estás viendo previsualizaciones de demostración.</b> Las imágenes tienen una marca visual y no son archivos finales. En la versión real, el acceso y la selección se gestionarían desde un servidor privado.";
- $("clearSelection").disabled=locked;
+ $("clientNotice").textContent=locked?"Esta galería está "+(clientStatus==="archived"?"archivada":"cerrada")+". Ya no se pueden cambiar las fotos.":"Tocá una foto para elegirla. Volvé a tocarla para quitarla.";
  $("submitSelection").disabled=locked;
- $("clientMeta").textContent="Para "+g.client+" · "+(g.confirmed?"Selección confirmada en esta demostración":"Elegí tus favoritas y confirmá al terminar.");
- $("counter").textContent=g.selected.length+" / "+(g.limit||"∞")+" elegidas";
- $("clientFootnote").textContent=g.confirmed?"Esta galería ya tiene una selección confirmada en la demostración. Podés modificarla y volver a confirmar; en un sistema real, los cambios quedarían versionados.":"La confirmación se guarda solamente en este navegador. No se envía al fotógrafo ni genera una orden de trabajo.";
- $("submitSelection").textContent=g.confirmed?"Actualizar selección (demo) →":"Confirmar selección →";
+ $("clientMeta").textContent=g.confirmed?"La selección está confirmada en esta demostración.":"Para "+g.client+" · Elegí tus favoritas.";
+ $("counter").textContent=g.selected.length+" de "+(g.limit||"∞")+" elegidas";
+ $("clientFootnote").textContent=g.confirmed?"Selección confirmada en este navegador de demostración. Podés cambiar las fotos y confirmar nuevamente.":"La selección se guarda solo en este navegador de demostración. No se envía al fotógrafo.";
+ $("submitSelection").textContent=g.confirmed?"Volver a confirmar":"Confirmar mis fotos";
  $("photoGrid").innerHTML=photos.map(([src,id])=>{
  const chosen=g.selected.includes(id);
  return '<button type="button" class="photo '+(chosen?"selected":"")+'" data-photo="'+id+'" aria-pressed="'+chosen+'" aria-label="'+(chosen?"Quitar ":"Elegir ")+'fotografía '+id+'"><img src="'+src+'" alt="Previsualización de muestra '+id+'" loading="lazy"><span class="watermark" aria-hidden="true">VIDRIERA · MUESTRA</span><span class="heart" aria-hidden="true">'+(chosen?"♥":"♡")+'</span><span class="photono">'+id+'</span></button>';
@@ -228,10 +224,11 @@ function togglePhoto(id){
  galleries=galleries.map(item=>item.id===g.id?result.gallery:item);
  saveData();renderClient();renderDashboard();
 }
-$("clearSelection").addEventListener("click",()=>{const g=activeGallery();if(!g)return;if(!g.selected.length){toast("La selección ya está vacía.");return;}const updated={...g,selected:[],confirmed:false,selectionStatus:"draft",confirmedAt:null,updatedAt:new Date().toISOString(),updated:"Selección limpiada en esta demostración"};galleries=galleries.map(item=>item.id===g.id?updated:item);saveData();renderClient();renderDashboard();toast("Selección limpiada.");});
+$("backToSessions").addEventListener("click",()=>switchTab("galleries"));
 $("submitSelection").addEventListener("click",()=>{
- const g=activeGallery();if(!g)return;if(!g.selected.length){toast("Elegí al menos una fotografía antes de confirmar.");return;}
- try{const confirmed=confirmGallerySelection(g);galleries=galleries.map(item=>item.id===g.id?confirmed:item);saveData();renderClient();renderDashboard();toast("Selección confirmada en este dispositivo.");}catch(error){toast(error.message);}
+ const g=activeGallery();if(!g)return;if(!g.selected.length){toast("Primero elegí al menos una foto.");return;}
+ if(!window.confirm("Vas a confirmar "+g.selected.length+" fotografía(s). ¿Querés continuar?"))return;
+ try{const confirmed=confirmGallerySelection(g);galleries=galleries.map(item=>item.id===g.id?confirmed:item);saveData();renderClient();renderDashboard();toast("Selección confirmada en esta demostración.");}catch(error){toast(error.message);}
 });
 $("search").addEventListener("input",renderDashboard);$("filter").addEventListener("change",renderDashboard);
 function openModal(){$("modal").classList.add("show");$("galleryName").focus();}
