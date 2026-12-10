@@ -87,7 +87,7 @@ No sumar pagos, tienda, impresión, CRM, contratos, edición ni entrega de origi
 - [x] Especificar la experiencia simplificada del fotógrafo.
 - [x] Especificar la experiencia simplificada del cliente.
 - [x] Documentar requisitos de privacidad, retención y seguridad.
-- [ ] Unificar estados del dominio, frontend y base de datos.
+- [x] Separar estado operativo de galería y estado de selección en dominio y frontend; migrar estados locales antiguos.
 - [ ] Rediseñar el panel y la galería cliente según la especificación UX.
 - [ ] Validar tareas con Mary y otros fotógrafos antes de congelar el diseño.
 
