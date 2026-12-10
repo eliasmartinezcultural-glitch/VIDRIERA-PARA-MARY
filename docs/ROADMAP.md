@@ -103,3 +103,15 @@ La siguiente implementación debe resolver primero el modelo de estados y la exp
 - [ ] Validar visualmente en dispositivos físicos y navegadores reales.
 - [ ] Medir rendimiento y accesibilidad automatizada.
 - [ ] Ajustar a partir de pruebas con fotógrafos y clientes.
+
+
+## Fase 0.7 — Simplificación de uso y créditos
+- [x] Reducir navegación del fotógrafo a Sesiones, Preparar fotos y Ayuda.
+- [x] Priorizar una sola acción principal por tarjeta de sesión.
+- [x] Agrupar acciones administrativas poco frecuentes.
+- [x] Separar visualmente la experiencia del cliente del panel del fotógrafo.
+- [x] Reducir la vista cliente a instrucción, fotografías, contador y confirmación.
+- [x] Añadir confirmación explícita antes de guardar la selección local.
+- [x] Mostrar créditos de diseño, producto y desarrollo en la interfaz.
+- [ ] Probar todos los recorridos con teclado, móvil y escritorio.
+- [ ] Conectar las acciones a backend real, enlaces privados y sincronización.
