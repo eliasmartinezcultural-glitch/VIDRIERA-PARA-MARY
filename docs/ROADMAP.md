@@ -6,7 +6,7 @@
 - [x] Selección de favoritas y contador.
 - [x] Límite de selección en la demostración.
 - [x] Creación local de galerías de demostración.
-- [x] Documentación inicial del producto.\n- [x] Separar reglas de negocio de la interfaz en `src/gallery-domain.js`.\n- [x] Validar datos de sesión y límite de selección en un módulo reutilizable.\n- [x] Implementar estados locales borrador/confirmada y reversión a borrador al modificar favoritas.\n- [x] Agregar pruebas automatizadas sin dependencias externas.\n- [x] Configurar GitHub Actions para ejecutar pruebas en cambios de `main` y pull requests.
+- [x] Documentación inicial del producto.\n- [x] Separar reglas de negocio de la interfaz en `src/gallery-domain.js`.\n- [x] Validar datos de sesión y límite de selección en un módulo reutilizable.\n- [x] Implementar estados locales borrador/confirmada y reversión a borrador al modificar favoritas.\n- [x] Agregar pruebas automatizadas sin dependencias externas.\n- [x] Configurar GitHub Actions para ejecutar pruebas en cambios de `main` y pull requests.\n- [x] Incorporar cierre y reapertura de galerías en el panel local.\n- [x] Incorporar archivo/restauración y duplicación sin heredar favoritas.\n- [x] Incorporar exportación e importación validada de respaldos locales.
 
 **Límite:** el prototipo no carga fotos a un servidor, no genera enlaces reales ni sincroniza selecciones.
 
