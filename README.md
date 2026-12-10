@@ -8,7 +8,7 @@ VIDRIERA es una herramienta en desarrollo para fotógrafos. Mary podrá subir fo
 
 ## Estado real
 
-**Estado: prototipo funcional local + reglas de dominio probables y testeables. Backend remoto todavía no desplegado.**
+**Estado: prototipo funcional local + reglas de dominio puras con pruebas automatizadas. Backend remoto todavía no desplegado.**
 
 La interfaz de demostración permite crear galerías locales, buscar, filtrar, elegir fotos de muestra, aplicar límites y confirmar una selección en el mismo navegador. También permite cerrar, reabrir, archivar, restaurar y duplicar galerías, además de exportar/importar un respaldo local de sus datos. Las reglas de negocio están separadas en `src/gallery-domain.js` y tienen pruebas automatizadas. También incorpora una herramienta local para preparar previews con marca de agua desde el panel, sin subir archivos.
 
@@ -66,3 +66,13 @@ Se incorporó un módulo inicial en `src/preview-pipeline.js` que genera una cop
 
 La pestaña **Preparar fotos** permite seleccionar hasta 20 archivos JPG, PNG o WebP y generar copias marcadas en el navegador. Los originales no se modifican ni se transmiten. Es una herramienta de preparación y validación visual, no un sistema de almacenamiento ni una galería compartida. La versión de servidor debe volver a validar y procesar las imágenes antes de hacerlas visibles a clientes.
 \n\n## Calidad del código\n\nLas reglas de negocio están separadas de la interfaz y se ejecutan en pruebas automáticas con Node.js. GitHub Actions ejecuta `npm test` ante cada cambio en `main` y en pull requests. Esto valida reglas locales, no sustituye pruebas de navegador ni auditorías de seguridad del backend.\n\n\nLa administración de galerías y los respaldos siguen siendo locales al navegador. No generan enlaces privados ni sincronizan información con clientes.\n
+
+## Nueva revisión profesional
+
+Se completó una auditoría del producto, una especificación de experiencia para fotógrafo y cliente y una revisión de seguridad/privacidad. Estos documentos guían la siguiente etapa y no implican que las funciones descritas ya estén programadas.
+
+- [Auditoría profesional del producto](docs/PROFESSIONAL-PRODUCT-AUDIT.md)
+- [Especificación de experiencia del fotógrafo y cliente](docs/PHOTOGRAPHER-UX-SPEC.md)
+- [Revisión de seguridad y privacidad 2026](docs/SECURITY-REVIEW-2026.md)
+
+**Dirección de producto:** VIDRIERA será una herramienta enfocada en preparar, mostrar, seleccionar, confirmar y exportar selecciones fotográficas. No se ampliará a tienda, pagos, CRM ni entrega de originales en el MVP.
