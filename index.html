@@ -138,7 +138,7 @@ const initial=[
 let galleries=loadData(),activeId=galleries[0]?.id||null;
 const $=id=>document.getElementById(id);
 function loadData(){
- try{const raw=localStorage.getItem(STORE);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed;}}catch(e){}
+ try{const raw=localStorage.getItem(STORE);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed.map(g=>({...g,status:g.status==="confirmed"?"draft":(g.status||"draft"),selectionStatus:g.selectionStatus||((g.confirmed||g.status==="confirmed")?"confirmed":"draft")}));}}catch(e){}
  return initial.map(g=>({...g,selected:[...g.selected]}));
 }
 function saveData(){try{localStorage.setItem(STORE,JSON.stringify(galleries));}catch(e){toast("No se pudo guardar en este navegador.");}}
@@ -162,8 +162,8 @@ function renderDashboard(){
  const host=$("galleryList");
  if(!list.length){host.innerHTML='<div class="empty">No encontramos galerías con ese criterio.<br>Probá otra búsqueda o creá una nueva sesión.</div>';return;}
  host.innerHTML=list.map(g=>{
- const idx=galleries.indexOf(g),pct=galleryProgress(g),status=statusOf(g);
- const label=status==="archived"?"ARCHIVADA":status==="closed"?"CERRADA":status==="confirmed"?"CONFIRMADA":"ABIERTA";
+ const idx=galleries.indexOf(g),pct=galleryProgress(g),status=statusOf(g),selectionStatus=selectionStatusOf(g);
+ const label=status==="archived"?"ARCHIVADA":status==="closed"?"CERRADA":selectionStatus==="confirmed"?"SELECCIÓN RECIBIDA":status==="active"?"PUBLICADA":"BORRADOR";
  const stateClass=status==="archived"?"archived":status==="closed"?"closed":"";
  const toggleLabel=status==="closed"||status==="archived"?"Reabrir":"Cerrar";
  return '<article class="gcard"><div class="cover"><img src="'+photos[idx%photos.length][0]+'" alt="" loading="lazy"><span class="state '+stateClass+'">'+label+'</span><span class="covertag">GALERÍA DE MUESTRA</span></div><div class="gbody"><div class="gtitle">'+safeText(g.name)+'</div><div class="gmeta">'+safeText(g.client)+' · '+photos.length+' imágenes ilustrativas</div><div class="gprogress"><i style="width:'+pct+'%"></i></div><div class="gfoot"><span>'+g.selected.length+' elegidas'+(g.limit?" · máximo "+g.limit:" · sin límite")+'</span><button class="linkbtn" data-open="'+safeText(g.id)+'">Ver →</button></div><div class="cardactions"><button data-action="duplicate" data-id="'+safeText(g.id)+'">Duplicar</button><button data-action="toggle" data-id="'+safeText(g.id)+'">'+toggleLabel+'</button>'+(status!=="archived"?'<button class="danger" data-action="archive" data-id="'+safeText(g.id)+'">Archivar</button>':'<button data-action="restore" data-id="'+safeText(g.id)+'">Restaurar</button>')+'</div></div></article>';
