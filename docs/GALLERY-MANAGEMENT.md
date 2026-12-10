@@ -28,3 +28,10 @@ Las operaciones están implementadas en el navegador y pueden ser alteradas por 
 ## Pruebas
 
 `npm test` cubre cierre/reapertura, archivo, duplicación, respaldo, validación y rechazo de transiciones inválidas.
+
+
+## Modelo de estados actualizado
+
+El estado operativo de la galería es independiente de la selección del cliente. La galería usa `draft`, `active`, `closed` o `archived`; la selección usa `draft` o `confirmed`. Confirmar favoritas ya no transforma una galería en un estado llamado `confirmed`. Los respaldos locales anteriores se migran al nuevo modelo al cargarse o importarse.
+
+La publicación (`active`) ya está contemplada en las reglas del dominio, pero el prototipo aún no crea enlaces privados ni publica datos en un servidor.
