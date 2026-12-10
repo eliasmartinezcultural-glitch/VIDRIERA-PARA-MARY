@@ -48,7 +48,9 @@ Crear el proyecto Supabase, configurar almacenamiento privado y funciones de ser
 
 ## Créditos
 
-Concepto y desarrollo: **Ocarina Producciones · Elías Martínez**.
+Diseño, concepto, dirección de producto y desarrollo: **Elías Martínez · Ocarina Producciones**.
+
+Crédito visible en la interfaz: **Diseño, producto y desarrollo: Elías Martínez · Ocarina Producciones**.
 
 
 ## Preparación de previsualizaciones
