@@ -69,3 +69,40 @@ La profesional describe ahorro de tiempo y mayor control del proceso. Es un test
 VIDRIERA no intentará ser una suite de estudio, tienda, impresora, sistema de contratos o entrega final. Su alcance inicial será deliberadamente estrecho:
 
 **mostrar → seleccionar → confirmar → devolver al fotógrafo.**
+
+
+## Comparación ampliada — 9 de diciembre de 2026
+
+### Pic-Time, Aftershoot, Picflow y otras referencias
+La comparación sectorial más reciente consultada distingue claramente galerías de entrega, galerías de selección previa, revisión creativa de equipos y suites de estudio. No todas resuelven el mismo trabajo.
+
+- **Pic-Time:** referencia de presentación editorial y ventas/automatizaciones de impresión; sus funciones de proofing varían por plan.
+- **Aftershoot Galleries:** referencia de conexión entre selección/culling y galerías, con búsqueda y herramientas de selección avanzadas según oferta.
+- **Picflow / Picdrop:** referencias de revisión creativa, anotaciones, etiquetas y aprobación para equipos o clientes profesionales.
+- **ShootProof:** referencia de galerías y herramientas de negocio, con controles de acceso y proofing.
+- **Pixieset:** referencia de experiencia de galería generalista y listas de favoritas con exportación.
+
+Fuentes comparativas consultadas:
+- https://aftershoot.com/blog/best-client-gallery-photographers/
+- https://aftershoot.com/blog/best-online-proofing-galleries/
+- https://gobopress.com/stories/photo-proofing-apps-compared/
+- https://www.framesora.com/resources/pixieset-vs-pic-time-vs-shootproof/
+
+Estas comparaciones son publicaciones editoriales o de proveedores, no estudios independientes. Se usan para identificar patrones funcionales; no se toman sus precios ni rankings como verdades universales.
+
+### Patrones que VIDRIERA debe adoptar
+1. Favoritas fáciles de marcar y desmarcar.
+2. Límites por paquete o sesión.
+3. Notas asociadas a imágenes.
+4. Confirmación explícita.
+5. Historial/actividad visible para el fotógrafo.
+6. Exportación de nombres de archivo e identificadores.
+7. Acceso privado y control de descarga.
+8. Experiencia móvil sin necesidad de instalar una app.
+9. Reemplazo/actualización de pruebas sin perder la trazabilidad de selección, cuando ese flujo se incorpore.
+
+### Qué no copiar
+No replicar tiendas, laboratorios de impresión, campañas automatizadas, contratos, CRM, búsqueda facial ni herramientas de edición en el MVP. Son áreas que aumentan costos y complejidad y no resuelven el problema inicial de Mary.
+
+### Conclusión competitiva
+La oportunidad de VIDRIERA no es tener más funciones que las plataformas grandes. Es ofrecer una herramienta enfocada, rápida y comprensible para el fotógrafo independiente, con un cliente que pueda elegir sin asistencia y con resultados que se integren fácilmente al trabajo de edición.
